@@ -16,6 +16,7 @@ public class FirebaseHandler : MonoBehaviour
     DependencyStatus dependencyStatus = DependencyStatus.UnavailableOther;
 
     // Remote Config Variables
+    public static bool isRemoteConfigReady = false;
     public static bool isAppOpenEnabled = true;
     public static bool isBannerOn = true;
     public static bool isInterstitialOn = true;
@@ -102,9 +103,10 @@ public class FirebaseHandler : MonoBehaviour
         FirebaseRemoteConfig.DefaultInstance.FetchAsync(TimeSpan.FromHours(1))
             .ContinueWithOnMainThread(task =>
             {
-                if(!task.IsCompleted)
+                if(!task.IsCompleted || task.IsFaulted)
                 {
                     Debug.LogError($"FetchAsync incomplete: Status '{task.Status}'");
+                    ApplyRemoteConfig();
                     return;
                 }
 
@@ -125,6 +127,11 @@ public class FirebaseHandler : MonoBehaviour
                   onFetchAndActivateSuccessful();
               });
         }
+        else
+        {
+            DebugLog("Remote fetch unsuccessful, using defaults.");
+            ApplyRemoteConfig();
+        }
     }
 
     void ApplyRemoteConfig()
@@ -135,15 +142,17 @@ public class FirebaseHandler : MonoBehaviour
         isBannerOn = config.GetValue("isBannerOn").BooleanValue;
         isInterstitialOn = config.GetValue("isInterstitialOn").BooleanValue;
         isMRecOn = config.GetValue("isMRecOn").BooleanValue;
-        levelOrderJson = config.GetValue("jsonValue").StringValue;
+        levelOrderJson = config.GetValue("levelOrderJson").StringValue;
+        adTimer = int.Parse(config.GetValue("TakeAdTimer_st").StringValue);
+        userInactivityTimer = int.Parse(config.GetValue("userInactivityTimer_st").StringValue);
+
+        isRemoteConfigReady = true;
+
         orderLevels = levelOrderJson
             .Trim('[', ']')
             .Split(',')
             .Select(int.Parse)
             .ToArray();
-
-        adTimer = int.Parse(config.GetValue("TakeAdTimer_st").StringValue);
-        userInactivityTimer = int.Parse(config.GetValue("userInactivityTimer_st").StringValue);
 
         DebugLog("========= Remote Config =========");
         DebugLog("Appopen : " + isAppOpenEnabled);
@@ -152,7 +161,7 @@ public class FirebaseHandler : MonoBehaviour
         DebugLog("MRec : " + isMRecOn);
         DebugLog("JSON : " + levelOrderJson);
         DebugLog("Ad Timer : " + adTimer);
-        DebugLog("User Inactivity Timer : " + userInactivityTimer);
+        DebugLog("Inactivity Timer : " + userInactivityTimer);
     }
 
     void DebugLog(string message)

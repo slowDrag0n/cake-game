@@ -2652,7 +2652,7 @@ Transform:
   m_GameObject: {fileID: 720474424723588023}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.95, y: -0.66, z: 0}
+  m_LocalPosition: {x: 1.57, y: 0.61, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13388,6 +13388,37 @@ MonoBehaviour:
   onScreen:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &2993969749030781584
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4610595152125852728}
+  m_Layer: 0
+  m_Name: PaintPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4610595152125852728
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2993969749030781584}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.13, y: -0.76, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2533754241691417817}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3014567566536336674
 GameObject:
   m_ObjectHideFlags: 0
@@ -13862,6 +13893,7 @@ MonoBehaviour:
   PaintingToolFingerDown: {fileID: 3789647070127985681}
   PaintingToolFingerUp: {fileID: 1798368243626772825}
   PaintingDragPoint: {fileID: 1710451394035239998}
+  PaintPoint: {fileID: 4610595152125852728}
   PaintingToolDragDistanceThreshold: 1
   SpoonRenderer: {fileID: 4889752077887197792}
   PaintInBowlRenderer: {fileID: 8634151636853240849}
@@ -20111,8 +20143,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586f135d8abebab44b4acb6c3cb10fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TestMode: 0
-  Test_StartIndex: 8
+  TestMode: 1
+  Test_StartIndex: 5
   LevelName: Level_1
   SequencesInLevel:
   - {fileID: 1843600911995817719}
@@ -40370,6 +40402,7 @@ Transform:
   m_Children:
   - {fileID: 1720541861409489759}
   - {fileID: 1710451394035239998}
+  - {fileID: 4610595152125852728}
   m_Father: {fileID: 6778732526485602767}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6377531181445873633

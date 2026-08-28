@@ -63,7 +63,10 @@ public class AppOpen_Code : MonoBehaviour
 
         while(timer < 5f)
         {
-            if(IsAdAvailable())
+            if(FirebaseHandler.isRemoteConfigReady && !FirebaseHandler.isAppOpenEnabled)
+                break;
+
+            if(IsAdAvailable() && FirebaseHandler.isRemoteConfigReady)
                 break;
 
             timer += Time.deltaTime;
@@ -137,6 +140,9 @@ public class AppOpen_Code : MonoBehaviour
 
     public void ShowAppOpenAdIfAvailable()
     {
+        if(!FirebaseHandler.isAppOpenEnabled)
+            return;
+
         if(AdsManager.instance != null &&
             AdsManager.instance.isPausedDuetoAd)
             return;
