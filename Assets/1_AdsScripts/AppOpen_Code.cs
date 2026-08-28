@@ -47,7 +47,15 @@ public class AppOpen_Code : MonoBehaviour
 
     #region Startup
 
-    IEnumerator StartSequence()
+    public void CallingAppOpen()
+    {
+        startupRequest = true;
+        resumedFromBackground = false;
+
+        StartCoroutine(WaitForLoadAndShowAppOpen());
+    }
+
+    IEnumerator WaitForLoadAndShowAppOpen()
     {
         LoadOpenApp();
 
@@ -77,14 +85,6 @@ public class AppOpen_Code : MonoBehaviour
         }
 
         startupRequest = false;
-    }
-
-    public void CallingAppOpen()
-    {
-        startupRequest = true;
-        resumedFromBackground = false;
-
-        StartCoroutine(StartSequence());
     }
 
     #endregion
@@ -165,7 +165,7 @@ public class AppOpen_Code : MonoBehaviour
 
 
     #region Events
-
+        
     void RegisterEvents(AppOpenAd ad)
     {
         ad.OnAdFullScreenContentOpened += () =>
