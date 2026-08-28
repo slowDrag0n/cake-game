@@ -3,7 +3,6 @@ using AdjustSdk;
 using GoogleMobileAds.Api;
 using System;
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 public delegate void Rewarded();
 
@@ -260,19 +259,18 @@ public class AdsManager : MonoBehaviour
                 Debug.Log("Showing interstitial");
                 isPausedDuetoAd = true;
                 MaxSdk.ShowInterstitial(InterstitialAdUnitId);
-
             }
-            else
-            {
-                Debug.Log("Interstitial is not loaded");
-                LoadMaxInterstitial();
-                if(AdmobIntilization.Instance.HasAdmobInterstialAvaible())
-                {
-                    isPausedDuetoAd = true;
-                    AdmobIntilization.Instance.ShowInterstialAd();
-                    Debug.Log("AdmobAd");
-                }
-            }
+            //else
+            //{
+            //    Debug.Log("Interstitial is not loaded");
+            //    LoadMaxInterstitial();
+            //    if(AdmobIntilization.Instance.HasAdmobInterstialAvaible())
+            //    {
+            //        isPausedDuetoAd = true;
+            //        AdmobIntilization.Instance.ShowInterstialAd();
+            //        Debug.Log("AdmobAd");
+            //    }
+            //}
         }
     }
     public bool isMaxReady()
@@ -391,12 +389,12 @@ public class AdsManager : MonoBehaviour
             isPausedDuetoAd = true;
             MaxSdk.ShowRewardedAd(RewardedAdUnitId);
         }
-        else
-        {
-            LoadRewardedAd();
-            AdmobIntilization.Instance.ShowRewardAd(rewarded);
-            isPausedDuetoAd = true;
-        }
+        //else
+        //{
+        //    LoadRewardedAd();
+        //    AdmobIntilization.Instance.ShowRewardAd(rewarded);
+        //    isPausedDuetoAd = true;
+        //}
 
 
     }

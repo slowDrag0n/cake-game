@@ -46,7 +46,7 @@ public class AdmobIntilization : MonoBehaviour
         MobileAds.SetiOSAppPauseOnBackground(true);
 
         // TODO - Gather consent for admob
-        //umpHandler.GatherConsent(delegate { InitializeAdmob(); });
+        umpHandler.GatherConsent(delegate { InitializeAdmob(); });
 
     }
 
@@ -64,8 +64,8 @@ public class AdmobIntilization : MonoBehaviour
             {
                 _ap.CallingAppOpen();
 
-                Invoke(nameof(RequestInterstitial), 2f);
-                Invoke(nameof(RequesRewardAd), 3f);
+                //Invoke(nameof(RequestInterstitial), 2f);
+                //Invoke(nameof(RequesRewardAd), 3f);
             }
         });
     }

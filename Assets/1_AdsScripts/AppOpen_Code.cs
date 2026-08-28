@@ -44,6 +44,7 @@ public class AppOpen_Code : MonoBehaviour
 
     #endregion
 
+
     #region Startup
 
     IEnumerator StartSequence()
@@ -88,6 +89,7 @@ public class AppOpen_Code : MonoBehaviour
 
     #endregion
 
+
     #region Load
 
     public void LoadOpenApp()
@@ -130,6 +132,7 @@ public class AppOpen_Code : MonoBehaviour
 
     #endregion
 
+
     #region Show
 
     public void ShowAppOpenAdIfAvailable()
@@ -159,6 +162,7 @@ public class AppOpen_Code : MonoBehaviour
     }
 
     #endregion
+
 
     #region Events
 
@@ -209,7 +213,9 @@ public class AppOpen_Code : MonoBehaviour
         adj.AdRevenuePlacement = "app_open";
         Adjust.TrackAdRevenue(adj);
     }
+
     #endregion
+
 
     #region Helpers
 

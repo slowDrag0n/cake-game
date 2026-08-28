@@ -1,12 +1,15 @@
+using GoogleMobileAds.Ump.Api;
 using System;
 using System.Collections.Generic;
+using Unity.Collections;
 using UnityEngine;
-using GoogleMobileAds.Ump.Api;
 using UnityEngine.Events;
 
 public class GoogleUMPHandler : MonoBehaviour
 {
     public UnityEvent OnGathered;
+
+    Action consentGatheredAction;
 
     // We pass an Action so we know exactly when to initialize the AdMob SDK
     public void GatherConsent(Action onConsentGathered)
@@ -27,6 +30,8 @@ public class GoogleUMPHandler : MonoBehaviour
             ConsentDebugSettings = debugSettings,
         };
 
+        consentGatheredAction = onConsentGathered;
+
         // Check the current consent information status.
         ConsentInformation.Update(request, OnConsentInfoUpdated);
     }
@@ -35,13 +40,12 @@ public class GoogleUMPHandler : MonoBehaviour
     {
         if(consentError != null)
         {
-            Debug.LogError(consentError);
+            Debug.LogError($"Consent form update error:{consentError.ErrorCode}-{consentError.Message}");
+            Debug.Log($"Consent Status: {ConsentInformation.ConsentStatus.ToString()}");
+
             // If an error occurs, check if we can still request ads using prior session consent.
-            if(ConsentInformation.CanRequestAds())
-            {
-                //onConsentGathered?.Invoke();
-                //OnGathered?.Invoke();
-            }
+            AttemptAdsInitialization();
+
             return;
         }
 
@@ -57,9 +61,19 @@ public class GoogleUMPHandler : MonoBehaviour
             // Consent has been gathered or is not required. Check if we can request ads.
             if(ConsentInformation.CanRequestAds())
             {
-                //onConsentGathered?.Invoke();
-                //OnGathered?.Invoke();
+                AttemptAdsInitialization();
             }
         });
+    }
+
+
+    private void AttemptAdsInitialization()
+    {
+        if(ConsentInformation.CanRequestAds())
+        {
+            Debug.Log("Can request ads now.");
+            consentGatheredAction?.Invoke();
+            //OnGathered?.Invoke();
+        }
     }
 }

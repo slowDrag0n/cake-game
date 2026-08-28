@@ -22,34 +22,23 @@ public class LoadingController : MonoBehaviour
         // Manual loading when not requiring user consent for ads
         if(WaitForConsent == false)
         {
-            AdmobIntilization.Instance.InitializeAdmob();
+            //AdmobIntilization.Instance.InitializeAdmob();
             StartLoading();
         }
     }
 
+
+
     public void StartLoading()
     {
         StartCoroutine(LoadGameCo());
-
-        //if(Profile.FirstTimeFlag)
-        //{
-        //    Profile.FirstTimeFlag = false;
-        //    //AdsManager.Ins.ShowBannerAdAfterInitDelay();
-        //    return;
-        //}
-
-        //AdsManager.Ins.ShowBannerAdAfterInitDelay();
-        //AdsManager.Ins.ShowBigBannerAdAfterInitDelay();
-
     }
-
-
 
     IEnumerator LoadGameCo()
     {
         EventManager.DoFireShowUiEvent(UiType.Loading);
 
-        yield return new WaitForSecondsRealtime(LoadDelay);
+        yield return new WaitForSeconds(LoadDelay);
 
         SceneManager.LoadScene("Gameplay");
 

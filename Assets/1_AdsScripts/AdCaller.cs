@@ -69,14 +69,15 @@ public class AdCaller : MonoBehaviour
     }
     public GameObject adloadingPanel;
     public TextMeshProUGUI loadingtxt;
-    public IEnumerator _loadingAd()
+    public IEnumerator ShowAdAfterCountdownCo()
     {
         Debug.Log("Loading" + isadshow);
         if (isadshow == true)
         {
             if (Application.internetReachability != NetworkReachability.NotReachable)
             {
-                if (AdmobIntilization.Instance.HasAdmobInterstialAvaible() || AdsManager.instance.isMaxReady())
+                //if (AdmobIntilization.Instance.HasAdmobInterstialAvaible() || AdsManager.instance.isMaxReady())
+                if (AdsManager.instance.isMaxReady())
                 {
                     loadingtxt.text = "3";
                     adloadingPanel.SetActive(true);
@@ -93,7 +94,7 @@ public class AdCaller : MonoBehaviour
 
     public void AdBreak()
     {
-        StartCoroutine(_loadingAd());
+        StartCoroutine(ShowAdAfterCountdownCo());
     }
 
     public static void callads2()

@@ -392,7 +392,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f6b4daf7ee0e4b4885f2b55b7d910e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BarFiller
-  Duration: 6
+  Duration: 4
 --- !u!1 &3478282845319183980
 GameObject:
   m_ObjectHideFlags: 0

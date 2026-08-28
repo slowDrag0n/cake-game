@@ -1,7 +1,7 @@
 using Firebase;
 using Firebase.Analytics;
 using Firebase.Crashlytics;
-using Firebase.Extensions; // REQUIRED: For ContinueWithOnMainThread
+using Firebase.Extensions;
 using Firebase.RemoteConfig;
 using System;
 using System.Collections.Generic;
@@ -27,6 +27,8 @@ public class FirebaseHandler : MonoBehaviour
     public static int userInactivityTimer = 20;
     public int[] orderLevels;
 
+    FirebaseApp app = null;
+
     private void Awake()
     {
         Instance = this;
@@ -50,50 +52,81 @@ public class FirebaseHandler : MonoBehaviour
         });
     }
 
-    async void InitializeFirebase()
+    void InitializeFirebase()
     {
-        FirebaseApp app = FirebaseApp.DefaultInstance;
+        app = FirebaseApp.DefaultInstance;
 
         FirebaseAnalytics.SetAnalyticsCollectionEnabled(true);
+        FirebaseAnalytics.SetUserProperty(FirebaseAnalytics.UserPropertySignUpMethod, "Google");
         Crashlytics.ReportUncaughtExceptionsAsFatal = true;
 
-        FirebaseAnalytics.SetUserProperty(
-            FirebaseAnalytics.UserPropertySignUpMethod,
-            "Google");
+        DebugLog("Firebase Initialized");
 
-        Debug.Log("Firebase Initialized");
-
-        await InitializeRemoteConfig();
+        InitializeRemoteConfigDefaults();
     }
 
-    async Task InitializeRemoteConfig()
+    private void InitializeRemoteConfigDefaults()
     {
-        // Default values
         var defaults = new Dictionary<string, object>()
         {
-            { "isArrangeByOrder_Remote", true },
-            { "isBannerOn", false },
-            { "isInterstitialOn", true },
-            { "isMRecOn", true },
-            { "isUserInActivity", true },
-
-            { "jsonValue", "[19,13,2,3,4,5,6,7,8,9,10,11,12,1,14,15,16,17,18,0]" },
-
-            { "TakeAdTimer_st", "30" },
-            { "userInactivityTimer_st", "20" }
+            { "isArrangeByOrder_Remote" , true },
+            { "isBannerOn"              , false },
+            { "isInterstitialOn"        , true },
+            { "isMRecOn"                , true },
+            { "isUserInActivity"        , true },
+            { "jsonValue"               , "[19,13,2,3,4,5,6,7,8,9,10,11,12,1,14,15,16,17,18,0]" },
+            { "TakeAdTimer_st"          , "30" },
+            { "userInactivityTimer_st"  , "20" }
         };
 
-        await FirebaseRemoteConfig.DefaultInstance.SetDefaultsAsync(defaults);
+        FirebaseRemoteConfig.DefaultInstance.SetDefaultsAsync(defaults)
+            .ContinueWithOnMainThread(task =>
+            {
+                DebugLog("RemoteConfig configured and ready!");
 
-        // Fetch every hour
-        await FirebaseRemoteConfig.DefaultInstance.FetchAsync(TimeSpan.FromHours(1));
-
-        await FirebaseRemoteConfig.DefaultInstance.ActivateAsync();
-
-        LoadRemoteConfigValues();
+                FetchRemoteConfigs(ApplyRemoteConfig);
+            });
     }
 
-    void LoadRemoteConfigValues()
+    void FetchRemoteConfigs(Action onFetchAndActivateSuccessful)
+    {
+        if(app == null)
+        {
+            Debug.LogError($"Do not use Firebase until it is properly initialized by calling {nameof(InitializeFirebase)}.");
+            return;
+        }
+
+        DebugLog("Fetching data...");
+
+        FirebaseRemoteConfig.DefaultInstance.FetchAsync(TimeSpan.FromHours(1))
+            .ContinueWithOnMainThread(task =>
+            {
+                if(!task.IsCompleted)
+                {
+                    Debug.LogError($"FetchAsync incomplete: Status '{task.Status}'");
+                    return;
+                }
+
+                ActivateRetrievedRemoteConfigValues(onFetchAndActivateSuccessful);
+            });
+    }
+
+    private void ActivateRetrievedRemoteConfigValues(Action onFetchAndActivateSuccessful)
+    {
+        var remoteConfig = FirebaseRemoteConfig.DefaultInstance;
+        var info = remoteConfig.Info;
+        if(info.LastFetchStatus == LastFetchStatus.Success)
+        {
+            remoteConfig.ActivateAsync().ContinueWithOnMainThread(
+              previousTask =>
+              {
+                  DebugLog($"Remote data loaded and ready (last fetch time {info.FetchTime}).");
+                  onFetchAndActivateSuccessful();
+              });
+        }
+    }
+
+    void ApplyRemoteConfig()
     {
         var config = FirebaseRemoteConfig.DefaultInstance;
 
@@ -113,16 +146,19 @@ public class FirebaseHandler : MonoBehaviour
         adTimer = int.Parse(config.GetValue("TakeAdTimer_st").StringValue);
         userInactivityTimer = int.Parse(config.GetValue("userInactivityTimer_st").StringValue);
 
-        Debug.Log("========= Remote Config =========");
+        DebugLog("========= Remote Config =========");
+        DebugLog("Arrange By Order : " + isArrangeByOrder);
+        DebugLog("Banner : " + isBannerOn);
+        DebugLog("Interstitial : " + isInterstitialOn);
+        DebugLog("MRec : " + isMRecOn);
+        DebugLog("User Inactivity : " + isUserInActivity);
+        DebugLog("JSON : " + jsonValue);
+        DebugLog("Ad Timer : " + adTimer);
+        DebugLog("User Inactivity Timer : " + userInactivityTimer);
+    }
 
-        Debug.Log("Arrange By Order : " + isArrangeByOrder);
-        Debug.Log("Banner : " + isBannerOn);
-        Debug.Log("Interstitial : " + isInterstitialOn);
-        Debug.Log("MRec : " + isMRecOn);
-        Debug.Log("User Inactivity : " + isUserInActivity);
-
-        Debug.Log("JSON : " + jsonValue);
-        Debug.Log("Ad Timer : " + adTimer);
-        Debug.Log("User Inactivity Timer : " + userInactivityTimer);
+    void DebugLog(string message)
+    {
+        Debug.Log($"Firebase: {message}");
     }
 }

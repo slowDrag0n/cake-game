@@ -131,8 +131,8 @@ GameObject:
   - component: {fileID: 246020865}
   - component: {fileID: 246020859}
   - component: {fileID: 246020861}
-  - component: {fileID: 246020860}
   - component: {fileID: 246020857}
+  - component: {fileID: 246020860}
   - component: {fileID: 246020858}
   - component: {fileID: 246020863}
   - component: {fileID: 246020862}
@@ -173,7 +173,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BigBanner
   adsPosition: 0
-  bannerID: ca-app-pub-3940256099942544/6300978111
+  bannerID: ca-app-pub-5972202469838280/5936849774
 --- !u!114 &246020858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186,7 +186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f333e1967157b2c47b55b75009c577e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AppOpen_Code
-  AppOpenId: ca-app-pub-5036550218341905/5005115905
+  AppOpenId: ca-app-pub-5972202469838280/1352561336
   splashSceneIndex: 0
 --- !u!114 &246020859
 MonoBehaviour:
@@ -201,8 +201,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AdmobIntilization
   isTestIdOn: 0
-  interstitialID: ca-app-pub-3940256099942544/1033173712
-  rewardID: ca-app-pub-3940256099942544/5224354917
+  interstitialID: 
+  rewardID: 
   adPosition: 0
   callBackObject: {fileID: 0}
   _ap: {fileID: 246020858}

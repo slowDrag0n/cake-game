@@ -10,43 +10,45 @@ using UnityEngine;
 
 public class BigBanner : MonoBehaviour
 {
-    // Start is called before the first frame update
     public AdPosition adsPosition;
-    
+    static BannerView bannerView;
+    string test_bannerID = "ca-app-pub-3940256099942544/6300978111";
+    public string bannerID = "ca-app-pub-3940256099942544/6300978111";
+
     public static BigBanner instance;
+
     private void Awake()
     {
         instance = this;
 
     }
+
     void Start()
     {
-       
         RequestBanner();
     }
-    static BannerView bannerView;
-    string test_bannerID = "ca-app-pub-3940256099942544/6300978111";
-    public string bannerID = "ca-app-pub-3940256099942544/6300978111";
+
     public void RequestBanner()
     {
+        if(PlayerPrefs.GetInt("AdsStop") == 1) return;
+        if(PlayerPrefs.GetInt("RemoveAds") == 1) return;
 
-        if (PlayerPrefs.GetInt("AdsStop") == 1) return;
-        if (PlayerPrefs.GetInt("RemoveAds") == 1) return;
         // Create a 320x50 banner at the top of the screen.
-        if (bannerView != null)
+        if(bannerView != null)
         {
             bannerView.Destroy();
         }
+
         //AdSize adSize = new AdSize(250, 250);
-        bannerView = new BannerView(AdmobIntilization.Instance.isTestIdOn==false?bannerID:test_bannerID, AdSize.MediumRectangle, adsPosition);
+        bannerView = new BannerView(AdmobIntilization.Instance.isTestIdOn == false ? bannerID : test_bannerID, AdSize.MediumRectangle, adsPosition);
         ListenToAdEvents(bannerView);
         var adRequest = new AdRequest();
 
         // send the request to load the ad.
-      
         bannerView.LoadAd(adRequest);
         bannerView.Hide();
     }
+
     private void ListenToAdEvents(BannerView _bannerView)
     {
         // Raised when an ad opened full screen content.
@@ -71,12 +73,12 @@ public class BigBanner : MonoBehaviour
 
     public void bannerBigBannerShow()
     {
-        if (FirebaseHandler.isMRecOn == false)
+        if(FirebaseHandler.isMRecOn == false)
             return;
-        if (PlayerPrefs.GetInt("AdsStop") == 1) return;
-        if (PlayerPrefs.GetInt("RemoveAds") == 1) return;
+        if(PlayerPrefs.GetInt("AdsStop") == 1) return;
+        if(PlayerPrefs.GetInt("RemoveAds") == 1) return;
 
-        if (bannerView != null)
+        if(bannerView != null)
         {
             bannerView.Show();
             AdsManager.instance.HideBanner();
@@ -87,16 +89,15 @@ public class BigBanner : MonoBehaviour
         }
 
     }
+
     public void bannerBigBannerHide()
     {
-        if (FirebaseHandler.isMRecOn == false)
+        if(FirebaseHandler.isMRecOn == false)
             return;
-        if (PlayerPrefs.GetInt("AdsStop") == 1) return;
-        if (PlayerPrefs.GetInt("RemoveAds") == 1) return;
+        if(PlayerPrefs.GetInt("AdsStop") == 1) return;
+        if(PlayerPrefs.GetInt("RemoveAds") == 1) return;
 
         bannerView.Hide();
         AdsManager.instance.ShowBanner();
-
     }
-    
 }
