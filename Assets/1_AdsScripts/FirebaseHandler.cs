@@ -16,13 +16,12 @@ public class FirebaseHandler : MonoBehaviour
     DependencyStatus dependencyStatus = DependencyStatus.UnavailableOther;
 
     // Remote Config Variables
-    public static bool isArrangeByOrder = true;
+    public static bool isAppOpenEnabled = true;
     public static bool isBannerOn = true;
     public static bool isInterstitialOn = true;
     public static bool isMRecOn = true;
-    public static bool isUserInActivity = true;
 
-    public string jsonValue;
+    public string levelOrderJson;
     public static int adTimer = 30;
     public static int userInactivityTimer = 20;
     public int[] orderLevels;
@@ -31,7 +30,10 @@ public class FirebaseHandler : MonoBehaviour
 
     private void Awake()
     {
-        Instance = this;
+        if(Instance == null)
+            Instance = this;
+        else
+            Destroy(gameObject);
     }
 
     private void Start()
@@ -69,12 +71,11 @@ public class FirebaseHandler : MonoBehaviour
     {
         var defaults = new Dictionary<string, object>()
         {
-            { "isArrangeByOrder_Remote" , true },
+            { "isAppOpenEnabled"        , true },
             { "isBannerOn"              , false },
             { "isInterstitialOn"        , true },
             { "isMRecOn"                , true },
-            { "isUserInActivity"        , true },
-            { "jsonValue"               , "[19,13,2,3,4,5,6,7,8,9,10,11,12,1,14,15,16,17,18,0]" },
+            { "levelOrderJson"          , "[0,1,2]" },
             { "TakeAdTimer_st"          , "30" },
             { "userInactivityTimer_st"  , "20" }
         };
@@ -130,14 +131,12 @@ public class FirebaseHandler : MonoBehaviour
     {
         var config = FirebaseRemoteConfig.DefaultInstance;
 
-        isArrangeByOrder = config.GetValue("isArrangeByOrder_Remote").BooleanValue;
+        isAppOpenEnabled = config.GetValue("isAppOpenEnabled").BooleanValue;
         isBannerOn = config.GetValue("isBannerOn").BooleanValue;
         isInterstitialOn = config.GetValue("isInterstitialOn").BooleanValue;
         isMRecOn = config.GetValue("isMRecOn").BooleanValue;
-        isUserInActivity = config.GetValue("isUserInActivity").BooleanValue;
-
-        jsonValue = config.GetValue("jsonValue").StringValue;
-        orderLevels = jsonValue
+        levelOrderJson = config.GetValue("jsonValue").StringValue;
+        orderLevels = levelOrderJson
             .Trim('[', ']')
             .Split(',')
             .Select(int.Parse)
@@ -147,12 +146,11 @@ public class FirebaseHandler : MonoBehaviour
         userInactivityTimer = int.Parse(config.GetValue("userInactivityTimer_st").StringValue);
 
         DebugLog("========= Remote Config =========");
-        DebugLog("Arrange By Order : " + isArrangeByOrder);
+        DebugLog("Appopen : " + isAppOpenEnabled);
         DebugLog("Banner : " + isBannerOn);
         DebugLog("Interstitial : " + isInterstitialOn);
         DebugLog("MRec : " + isMRecOn);
-        DebugLog("User Inactivity : " + isUserInActivity);
-        DebugLog("JSON : " + jsonValue);
+        DebugLog("JSON : " + levelOrderJson);
         DebugLog("Ad Timer : " + adTimer);
         DebugLog("User Inactivity Timer : " + userInactivityTimer);
     }

@@ -37,7 +37,7 @@ public class AppOpen_Code : MonoBehaviour
                 if(!IsAdAvailable())
                 {
                     LoadOpenApp();
-                } 
+                }
             }
         }
     }
@@ -53,9 +53,9 @@ public class AppOpen_Code : MonoBehaviour
 
         float timer = 0f;
 
-        while (timer < 5f)
+        while(timer < 5f)
         {
-            if (IsAdAvailable())
+            if(IsAdAvailable())
                 break;
 
             timer += Time.deltaTime;
@@ -63,7 +63,7 @@ public class AppOpen_Code : MonoBehaviour
         }
 
         // First launch -> Don't show App Open
-        if (PlayerPrefs.GetInt("AppOpenFirstTime", 0) == 0)
+        if(PlayerPrefs.GetInt("AppOpenFirstTime", 0) == 0)
         {
             PlayerPrefs.SetInt("AppOpenFirstTime", 1);
             startupRequest = false;
@@ -71,7 +71,7 @@ public class AppOpen_Code : MonoBehaviour
         }
 
         // Only show on Splash Scene
-        if (SceneManager.GetActiveScene().buildIndex == splashSceneIndex)
+        if(SceneManager.GetActiveScene().buildIndex == splashSceneIndex)
         {
             ShowAppOpenAdIfAvailable();
         }
@@ -94,15 +94,15 @@ public class AppOpen_Code : MonoBehaviour
 
     public void LoadOpenApp()
     {
-        if (isLoading)
+        if(isLoading)
             return;
 
-        if (appOpenAd != null && IsAdAvailable())
+        if(appOpenAd != null && IsAdAvailable())
             return;
 
         isLoading = true;
 
-        if (appOpenAd != null)
+        if(appOpenAd != null)
         {
             appOpenAd.Destroy();
             appOpenAd = null;
@@ -115,7 +115,7 @@ public class AppOpen_Code : MonoBehaviour
             {
                 isLoading = false;
 
-                if (error != null || ad == null)
+                if(error != null || ad == null)
                 {
                     Debug.Log("App Open failed: " + error);
                     return;
@@ -137,20 +137,20 @@ public class AppOpen_Code : MonoBehaviour
 
     public void ShowAppOpenAdIfAvailable()
     {
-        if (AdsManager.instance != null &&
+        if(AdsManager.instance != null &&
             AdsManager.instance.isPausedDuetoAd)
             return;
 
-        if (isShowing)
+        if(isShowing)
             return;
 
-        if (!IsAdAvailable())
+        if(!IsAdAvailable())
             return;
 
         // Startup App Open ONLY on Splash Scene
-        if (startupRequest && !resumedFromBackground)
+        if(startupRequest && !resumedFromBackground)
         {
-            if (SceneManager.GetActiveScene().buildIndex != splashSceneIndex)
+            if(SceneManager.GetActiveScene().buildIndex != splashSceneIndex)
             {
                 Debug.Log("Startup App Open cancelled because Splash finished.");
                 return;
@@ -221,8 +221,7 @@ public class AppOpen_Code : MonoBehaviour
 
     bool IsAdAvailable()
     {
-        return appOpenAd != null &&
-               DateTime.Now < expireTime;
+        return appOpenAd != null && DateTime.Now < expireTime;
     }
 
     #endregion
