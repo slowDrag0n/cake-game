@@ -100,7 +100,7 @@ namespace GR.Monetization.AdsManagement
             admobBannerisVisible = false;
             admobMrecIsVisible = false;
 
-            if ("com.bbc.cake.making.games" != Application.identifier)
+            if ("com.ppd.cake.making.game" != Application.identifier)
             {
                 GR_Debugger.LogDebug("Package Id Didn't matched");
                 Application.Quit();

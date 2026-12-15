@@ -53,7 +53,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8796957631179341206}
-  - component: {fileID: 6371680284789762678}
   m_Layer: 0
   m_Name: IapManager
   m_TagString: Untagged
@@ -76,19 +75,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7121971606222692668}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6371680284789762678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 415865650295185687}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f49e5fe945ce849f48d78f82a43efd52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  roughTesting: 0
 --- !u!1 &7121971606222692666
 GameObject:
   m_ObjectHideFlags: 0
@@ -143,7 +129,7 @@ MonoBehaviour:
   applovin: {fileID: 866560841751679084}
   adsSettings: {fileID: 11400000, guid: 4e4b5362806bb864191bdfa07002de99, type: 2}
   eventsTracker: {fileID: 6761245286093175079}
-  iap_Handler: {fileID: 6371680284789762678}
+  iap_Handler: {fileID: 0}
   firebaseInitTimeout: 0.8
   admobInitTimeout: 1
   solarEngineInitTimeout: 0.8

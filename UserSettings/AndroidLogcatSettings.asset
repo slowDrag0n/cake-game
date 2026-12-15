@@ -1,9 +1,9 @@
 {
     "m_SelectedDeviceId": "emulator-5554",
     "m_SelectedProcess": {
-        "deviceId": "emulator-5554",
-        "name": "com.bbc.cake.making.games",
-        "processId": 6561,
+        "deviceId": "",
+        "name": "",
+        "processId": 0,
         "exited": false
     },
     "m_SelectedPriority": 1,
@@ -22,39 +22,33 @@
         },
         {
             "deviceId": "emulator-5554",
-            "name": "com.ppd.cake.making.games",
-            "processId": 10542,
+            "name": "com.bbc.cake.making.games",
+            "processId": 6561,
             "exited": true
         },
         {
             "deviceId": "emulator-5554",
             "name": "com.bbc.cake.making.games",
-            "processId": 4015,
-            "exited": true
-        },
-        {
-            "deviceId": "emulator-5554",
-            "name": "com.bbc.cake.making.games",
-            "processId": 5087,
+            "processId": 3739,
             "exited": true
         },
         {
             "deviceId": "emulator-5554",
             "name": "com.ldmnq.launcher3",
-            "processId": 2269,
+            "processId": 2270,
             "exited": false
         },
         {
             "deviceId": "emulator-5554",
-            "name": "com.bbc.cake.making.games",
-            "processId": 5723,
+            "name": "com.ppd.cake.making.game",
+            "processId": 4249,
             "exited": true
         },
         {
             "deviceId": "emulator-5554",
-            "name": "com.bbc.cake.making.games",
-            "processId": 6561,
-            "exited": false
+            "name": "com.ppd.cake.making.game",
+            "processId": 4559,
+            "exited": true
         }
     ],
     "m_Tags": {
@@ -65,7 +59,7 @@
             },
             {
                 "m_Name": "No Filter",
-                "m_Selected": false
+                "m_Selected": true
             },
             {
                 "m_Name": "",
@@ -81,7 +75,7 @@
             },
             {
                 "m_Name": "Unity",
-                "m_Selected": true
+                "m_Selected": false
             },
             {
                 "m_Name": "CRASH",

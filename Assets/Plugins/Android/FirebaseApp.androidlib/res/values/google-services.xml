@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id">
-  <string name="gcm_defaultSenderId" translatable="false">750787241903</string>
-  <string name="google_storage_bucket" translatable="false">cake-game-boombam.firebasestorage.app</string>
-  <string name="project_id" translatable="false">cake-game-boombam</string>
-  <string name="google_api_key" translatable="false">AIzaSyAyEYT9kePsEBZRBR4J2SRSdeXoXjU0oXM</string>
-  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyAyEYT9kePsEBZRBR4J2SRSdeXoXjU0oXM</string>
-  <string name="google_app_id" translatable="false">1:750787241903:android:68ff5132f88b096166b15a</string>
+  <string name="gcm_defaultSenderId" translatable="false">638298163674</string>
+  <string name="google_storage_bucket" translatable="false">cake-maker-bake-game.firebasestorage.app</string>
+  <string name="project_id" translatable="false">cake-maker-bake-game</string>
+  <string name="google_api_key" translatable="false">AIzaSyDeI1KLlpq3s2XMSNVLROsdFz6s6IJl-Ao</string>
+  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDeI1KLlpq3s2XMSNVLROsdFz6s6IJl-Ao</string>
+  <string name="google_app_id" translatable="false">1:638298163674:android:9205ff7fc0bd8c295c98e3</string>
 </resources>
