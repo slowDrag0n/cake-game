@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "750787241903",
+    "project_id": "cake-game-boombam",
+    "storage_bucket": "cake-game-boombam.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:750787241903:android:68ff5132f88b096166b15a",
+        "android_client_info": {
+          "package_name": "com.bbc.cake.making.games"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAyEYT9kePsEBZRBR4J2SRSdeXoXjU0oXM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

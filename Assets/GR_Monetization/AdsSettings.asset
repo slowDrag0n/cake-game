@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e6d158211f3d964b845208c77ebb6f7, type: 3}
+  m_Name: AdsSettings
+  m_EditorClassIdentifier: 
+  interstitialId: 
+  rewardedId: 
+  bannerId: 
+  mrecId: 
+  appOpenId: 
+  maxSDKKey: J3IzH4aoTf97u49O87_KGzZ83CbBifPIzLi7vBSiaLbzPNLJIM1e4wXZ70UXxy0ySIMZ_Iqd6WveEtDflUmz2b
+  maxBanner: 
+  maxMrecId: 
+  maxInterstitial: 
+  maxRewarded: 
+  maxAppOpen: 
+  maxTestGoogleAdvIds: []
+  admobBannerSize: 1
+  admobBannerPos: 2
+  admobMrecPos: 1
+  applovinBannerPos: 0
+  applovinMrecPos: 7
+  useCustomApplovinMrecPos: 0
+  screenRectPointX: 0.5
+  screenRectPointY: 0.65
+  debugLogs: 1
+  showDebugOnToast: 0
+  showLogsOnEditor: 1
+  showLogsOnDevice: 1
+  interstitialGap: 60
+  IdleAdTime: 0
+  autoPlayTimer: 0
+  PlayIdleInterstital: 0
+  showMediationOn3Gb: 1
+  autoplayInterstitial: 0
+  showBannerOnLoad: 1
+  showAppOpenOnStartUp: 0
+  testAds: 0
+  AllowtoCheckRewardedad: 1
+  ShowInterOnUnpause: 0
+  rewardedAdRecheckTime: 30
+  bannerRecheckTimer: 30
+  unPauseInterAdCheckTimer: 20
+  blockInterstitials: 0
+  blockBanner: 0
+  bannerAdSdkType: 0
+  mrecAdSdkType: 0
+  rewardedAdPriority: 0
+  interstitialAdPriority: 0
+  showApplovinAppOpen: 0
+  showConsentMsg: 1
+  tagForUnderAgeOfConsent: 0
+  debugGeography: 1
+  adLoadingIcon: {fileID: 21300000, guid: 8061d4af808177e488e36335efd134ba, type: 3}
+  UseSolarEngine: 0
+  SolorEnginAppKey: 

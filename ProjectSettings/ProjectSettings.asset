@@ -165,7 +165,7 @@ PlayerSettings:
   androidMaxAspectRatio: 2.1
   androidMinAspectRatio: 1
   applicationIdentifier:
-    Android: com.ppd.cake.making.games
+    Android: com.bbc.cake.making.games
   buildNumber:
     Standalone: 0
     VisionOS: 0

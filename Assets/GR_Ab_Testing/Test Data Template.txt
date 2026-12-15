@@ -1,0 +1,55 @@
+Key:Monetization_Test
+Json String:
+{
+  "testVariant": "Default",
+  "adGap": 60,
+  "adAtLevel": 2,
+  "isAutoInt": true
+}
+
+Key:Revenue_Test
+Json String:
+{
+  "testVariant": "Default",
+  "adRevThreshold": 0.2,
+  "minRevThreshold": 0.1,
+  "impThreshold": 20
+}
+
+Key:StarterPack_Test
+Json String:
+{
+  "testVariant": "Default",
+  "durHours": 48,
+  "atLevel": 1
+}
+
+Key:RemoveAds_Test
+Json String:
+{
+  "testVariant": "Default",
+  "durHours": 72,
+  "afterDayComplete": 1,
+  "afterInterComplete": 4
+}
+
+Key:HouseTutorial_Test
+Json String:
+{
+  "testVariant": "Default",
+  "atLevel": 3
+}
+
+Key:WeaponSystem_Test
+Json String:
+{
+  "testVariant": "Default",
+  "activeSystem": true
+}
+
+Key:MessagingSystem_Test
+Json String:
+{
+  "testVariant": "messaging_disabled",
+  "isMessagingSystem": false
+}
