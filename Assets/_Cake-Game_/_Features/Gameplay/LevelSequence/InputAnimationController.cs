@@ -1,5 +1,5 @@
 using DG.Tweening;
-using GameAnalyticsSDK;
+//using GameAnalyticsSDK;
 using Lean.Touch;
 using UnityEngine;
 using UnityEngine.Events;
@@ -42,6 +42,7 @@ public class InputAnimationController : MonoBehaviour
 
             DOVirtual.DelayedCall(OnCompleteDelay, delegate { OnComplete?.Invoke(); });
 
+            // TODO (Analytics): Log progression Complete event "{SequenceId}_HandAnimCompleted".
             //var levelName = EventManager.DoFireGetLevelName();
             //var seq = GetComponentInParent<LevelSequence>();
             //var eventString = $"{seq.SequenceId}_HandAnimCompleted";
@@ -62,6 +63,7 @@ public class InputAnimationController : MonoBehaviour
             OnStart?.Invoke(); _hasStarted = true;
         }
 
+        // TODO (Analytics): Log progression Start event "{SequenceId}_HandAnimStarted" (once per sequence).
         //// log analytics event for icing paint only once per level sequence
         //if(!hasLoggedConeAnalytics)
         //{

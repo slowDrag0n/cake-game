@@ -1,5 +1,5 @@
 using DG.Tweening;
-using GameAnalyticsSDK;
+//using GameAnalyticsSDK;
 using Lean.Touch;
 using System;
 using Unity.VisualScripting;
@@ -74,14 +74,15 @@ public class IcingCreamConeBehaviour : MonoBehaviour
 
         //Reset analytics event logging
         hasLoggedConeAnalytics = false;
-        OnComplete += delegate
-        {
-            var levelName = EventManager.DoFireGetLevelName();
-            var seq = GetComponentInParent<LevelSequence>();
-            var eventString = $"{seq.SequenceId}_CakeConeCompleted";
-            //Debug.Log($" >>>>>>>>> Log GA Progression Status - Complete, {levelName}:{eventString}");
-            GAManager.Instance.LogProgressionEvent(GAProgressionStatus.Complete, levelName, eventString);
-        };
+        // TODO (Analytics): Log progression Complete event "{SequenceId}_CakeConeCompleted".
+        //OnComplete += delegate
+        //{
+        //    var levelName = EventManager.DoFireGetLevelName();
+        //    var seq = GetComponentInParent<LevelSequence>();
+        //    var eventString = $"{seq.SequenceId}_CakeConeCompleted";
+        //    //Debug.Log($" >>>>>>>>> Log GA Progression Status - Complete, {levelName}:{eventString}");
+        //    GAManager.Instance.LogProgressionEvent(GAProgressionStatus.Complete, levelName, eventString);
+        //};
     }
 
     public void ConeFingerDownHandler()
@@ -91,11 +92,12 @@ public class IcingCreamConeBehaviour : MonoBehaviour
         // log analytics event for icing paint only once per level sequence
         if(!hasLoggedConeAnalytics)
         {
-            var levelName = EventManager.DoFireGetLevelName();
-            var seq = GetComponentInParent<LevelSequence>();
-            var eventString = $"{seq.SequenceId}_CakeConeStarted";
-            //Debug.Log($" >>>>>>>>> Log GA Progression Status - Start, {levelName}:{eventString}");
-            GAManager.Instance.LogProgressionEvent(GAProgressionStatus.Start, levelName, eventString);
+            // TODO (Analytics): Log progression Start event "{SequenceId}_CakeConeStarted".
+            //var levelName = EventManager.DoFireGetLevelName();
+            //var seq = GetComponentInParent<LevelSequence>();
+            //var eventString = $"{seq.SequenceId}_CakeConeStarted";
+            ////Debug.Log($" >>>>>>>>> Log GA Progression Status - Start, {levelName}:{eventString}");
+            //GAManager.Instance.LogProgressionEvent(GAProgressionStatus.Start, levelName, eventString);
 
             hasLoggedConeAnalytics = true;
         }

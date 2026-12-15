@@ -1,5 +1,5 @@
 using DG.Tweening;
-using GameAnalyticsSDK;
+//using GameAnalyticsSDK;
 using UnityEngine;
 
 public class LevelController : MonoBehaviour
@@ -69,7 +69,8 @@ public class LevelController : MonoBehaviour
 
         StartLevel();
 
-        GAManager.Instance.LogLevelStart(Profile.Level+1);
+        // TODO (Analytics): Log level start.
+        //GAManager.Instance.LogLevelStart(Profile.Level+1);
     }
 
     void StartLevel()
@@ -95,7 +96,8 @@ public class LevelController : MonoBehaviour
 
         _gameOver = true;
 
-        GAManager.Instance.LogLevelEnd(Profile.Level+1, true);
+        // TODO (Analytics): Log level end (win).
+        //GAManager.Instance.LogLevelEnd(Profile.Level+1, true);
 
         Profile.Level += 1;
         LoadLevel(Profile.Level);
@@ -115,7 +117,9 @@ public class LevelController : MonoBehaviour
         {
             EventManager.DoFireShowUiEvent(UiType.LevelFail);
 
+            // TODO (Analytics): Log level end (fail).
             //AnalyticsManager.Instance.LogLevelEnd(Profile.Level, false);
+            // TODO (Ads): Show interstitial on level fail.
             //AdsManager.Ins.ShowInterstitialAd();
         });
 

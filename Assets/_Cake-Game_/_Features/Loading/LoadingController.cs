@@ -22,6 +22,7 @@ public class LoadingController : MonoBehaviour
         // Manual loading when not requiring user consent for ads
         if(WaitForConsent == false)
         {
+            // TODO (Ads): Initialize AdMob when consent is not required.
             //AdmobIntilization.Instance.InitializeAdmob();
             StartLoading();
         }

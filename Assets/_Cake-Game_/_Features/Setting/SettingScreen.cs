@@ -9,7 +9,8 @@ public class SettingScreen : UiPanel
 
     private void OnEnable()
     {
-        BigBanner.instance.bannerBigBannerShow();
+        // TODO (Ads): Show MREC / big banner while settings are open.
+        //BigBanner.instance.bannerBigBannerShow();
         //AdsManager.Ins.ShowBigBannerAd(GoogleMobileAds.Api.AdPosition.Top);
 
         CloseBtn.onClick.AddListener(delegate
@@ -21,7 +22,8 @@ public class SettingScreen : UiPanel
 
     private void OnDisable()
     {
-        BigBanner.instance.bannerBigBannerHide();
+        // TODO (Ads): Hide MREC / big banner when settings close.
+        //BigBanner.instance.bannerBigBannerHide();
 
         //AdsManager.Ins.HideBigBannerAd();
         CloseBtn.onClick.RemoveAllListeners();

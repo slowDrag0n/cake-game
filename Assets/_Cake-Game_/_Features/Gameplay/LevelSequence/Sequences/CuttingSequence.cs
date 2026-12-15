@@ -1,5 +1,5 @@
 using DG.Tweening;
-using GameAnalyticsSDK;
+//using GameAnalyticsSDK;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -93,11 +93,12 @@ public class CuttingSequence : LevelSequence
                 {
                     FingerController.SetActive(true);
 
+                    // TODO (Analytics): Log progression Start event "{SequenceId}_Fruit{n}Started".
                     // Log GA Event
-                    var levelName = EventManager.DoFireGetLevelName();
-                    var eventString = $"{SequenceId}_Fruit{stepsCompleted.ToString()}Started";
-                    //Debug.Log($" >>>>>>>>> Log GA Progression Status - Start, {levelName}:{eventString}");
-                    GAManager.Instance.LogProgressionEvent(GAProgressionStatus.Start, levelName, eventString);
+                    //var levelName = EventManager.DoFireGetLevelName();
+                    //var eventString = $"{SequenceId}_Fruit{stepsCompleted.ToString()}Started";
+                    ////Debug.Log($" >>>>>>>>> Log GA Progression Status - Start, {levelName}:{eventString}");
+                    //GAManager.Instance.LogProgressionEvent(GAProgressionStatus.Start, levelName, eventString);
                 });
     }
 

@@ -12,13 +12,15 @@ public class InGameLoadingSequence : LevelSequence
 
     private void OnEnable()
     {
-        BigBanner.instance.bannerBigBannerShow();
+        // TODO (Ads): Show MREC / big banner while the in-game loading sequence is visible.
+        //BigBanner.instance.bannerBigBannerShow();
         //AdsManager.Ins.ShowBigBannerAd(GoogleMobileAds.Api.AdPosition.Top);
     }
 
     private void OnDisable()
     {
-        BigBanner.instance.bannerBigBannerHide();
+        // TODO (Ads): Hide MREC / big banner when the in-game loading sequence closes.
+        //BigBanner.instance.bannerBigBannerHide();
         //AdsManager.Ins.HideBigBannerAd();
     }
 }

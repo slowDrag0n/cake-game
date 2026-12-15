@@ -12,12 +12,14 @@ public class LoadingPanel : UiPanel
 
     private void OnEnable()
     {
+        // TODO (Ads): Show big banner after init delay while loading.
         //if(!Profile.FirstTimeFlag)
             //AdsManager.Ins.ShowBigBannerAdAfterInitDelay();
     }
 
     private void OnDisable()
     {
+        // TODO (Ads): Hide big banner when loading finishes.
         //if(!Profile.FirstTimeFlag)
             //AdsManager.Ins.HideBigBannerAd();
     }

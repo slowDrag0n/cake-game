@@ -40,6 +40,7 @@ public class LevelFailPanel : UiPanel
         LevelFailImage.sprite = _failSrpite;
 
 
+        // TODO (Ads): Swap banner for big banner when the fail panel opens.
         //AdsManager.Ins.HideBannerAd();
         //AdsManager.Ins.ShowBigBannerAd(GoogleMobileAds.Api.AdPosition.Center);
     }
@@ -57,11 +58,14 @@ public class LevelFailPanel : UiPanel
 
         EventManager.DoFireHideUiEvent(UiType.LevelFail);
 
+        // TODO (Ads): Swap big banner back to banner on retry.
         //AdsManager.Ins.HideBigBannerAd();
         //AdsManager.Ins.ShowBannerAd(BannerType.Banner);
 
+        // TODO (Analytics): Log "level_retry" event from the fail panel.
         //AnalyticsManager.Instance.LogEvent("level_retry", "fail_retry", Profile.Level.ToString());
 
+        // TODO (Ads): Show interstitial every 3rd finished level on retry.
         //if(Profile.LevelsFinishedCounter % 3 == 0)
         //    AdsManager.Ins.ShowInterstitialAd();
     }
@@ -72,6 +76,7 @@ public class LevelFailPanel : UiPanel
 
         EventManager.DoFireShowUiEvent(UiType.LevelSelection);
 
+        // TODO (Ads): Hide big banner on back.
         //AdsManager.Ins.HideBigBannerAd();
     }
 
@@ -79,9 +84,11 @@ public class LevelFailPanel : UiPanel
     {
         SoundController.Instance.PlaySound(SoundType.Click);
 
+        // TODO (Ads): Swap big banner back to banner on skip.
         //AdsManager.Ins.HideBigBannerAd();
         //AdsManager.Ins.ShowBannerAd(BannerType.Banner);
 
+        // TODO (Ads): Show rewarded ad, then skip the level on reward. Skips for free until ads are back.
         //AdsManager.Ins.ShowRewardAd(() =>
         //{
         //update level and close ui
@@ -97,6 +104,7 @@ public class LevelFailPanel : UiPanel
     {
         SoundController.Instance.PlaySound(SoundType.Click);
 
+        // TODO (Ads): Show rewarded ad, then grant the multiplied reward.
         //AdsManager.Ins.ShowRewardAd(() =>
         //{
         //    MultiplierPanel.ClaimWithAdButton.onClick.RemoveAllListeners();
