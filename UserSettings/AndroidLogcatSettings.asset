@@ -1,12 +1,12 @@
 {
     "m_SelectedDeviceId": "emulator-5554",
     "m_SelectedProcess": {
-        "deviceId": "",
-        "name": "",
-        "processId": 0,
+        "deviceId": "emulator-5554",
+        "name": "com.bbc.cake.making.games",
+        "processId": 6561,
         "exited": false
     },
-    "m_SelectedPriority": 0,
+    "m_SelectedPriority": 1,
     "m_KnownProcessesForSerialization": [
         {
             "deviceId": "R58M50YL0TK",
@@ -23,31 +23,37 @@
         {
             "deviceId": "emulator-5554",
             "name": "com.ppd.cake.making.games",
-            "processId": 6375,
+            "processId": 10542,
+            "exited": true
+        },
+        {
+            "deviceId": "emulator-5554",
+            "name": "com.bbc.cake.making.games",
+            "processId": 4015,
+            "exited": true
+        },
+        {
+            "deviceId": "emulator-5554",
+            "name": "com.bbc.cake.making.games",
+            "processId": 5087,
             "exited": true
         },
         {
             "deviceId": "emulator-5554",
             "name": "com.ldmnq.launcher3",
-            "processId": 2300,
+            "processId": 2269,
+            "exited": false
+        },
+        {
+            "deviceId": "emulator-5554",
+            "name": "com.bbc.cake.making.games",
+            "processId": 5723,
             "exited": true
         },
         {
             "deviceId": "emulator-5554",
-            "name": "com.ppd.cake.making.games",
-            "processId": 5599,
-            "exited": true
-        },
-        {
-            "deviceId": "emulator-5554",
-            "name": "com.ppd.cake.making.games",
-            "processId": 6385,
-            "exited": true
-        },
-        {
-            "deviceId": "emulator-5554",
-            "name": "com.ppd.cake.making.games",
-            "processId": 10542,
+            "name": "com.bbc.cake.making.games",
+            "processId": 6561,
             "exited": false
         }
     ],
@@ -105,7 +111,7 @@
         "AutoCapture": true
     },
     "m_FilterOptions": {
-        "m_Filter": "appo",
+        "m_Filter": "",
         "m_UseRegularExpressions": false,
         "m_MatchCase": false
     },

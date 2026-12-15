@@ -440,4 +440,12 @@ public enum AdLocation
     AutoPlayInterAd,
     WinPanel,
     FailPanel,
+    QuickAdBreak,
+    InGameLoading,
+    LoadingPanel,
+    SettingPanel,
+    HudRetry,
+    SkipLevel,
+    Hint,
+    RewardButton,
 }

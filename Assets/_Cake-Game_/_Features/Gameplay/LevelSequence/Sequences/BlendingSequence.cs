@@ -1,5 +1,4 @@
 using DG.Tweening;
-//using GameAnalyticsSDK;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -98,12 +97,7 @@ public class BlendingSequence : LevelSequence
 
                 SliceDropTut.gameObject.SetActive(true);
 
-                // TODO (Analytics): Log progression Start event "{SequenceId}_DropFruitStarted".
-                // Log GA Event
-                //var levelName = EventManager.DoFireGetLevelName();
-                //var eventString = $"{SequenceId}_DropFruitStarted";
-                ////Debug.Log($" >>>>>>>>> Log GA Progression Status - Start, {levelName}:{eventString}");
-                //GAManager.Instance.LogProgressionEvent(GAProgressionStatus.Start, levelName, eventString);
+                TrackStep("DropFruitStarted");
             });
     }
 
@@ -128,12 +122,7 @@ public class BlendingSequence : LevelSequence
                 DropperHand.gameObject.SetActive(false);
                 StartCoroutine(StartMilk());
 
-                // TODO (Analytics): Log progression Complete event "{SequenceId}_DropFruitCompleted".
-                // Log GA Event
-                //var levelName = EventManager.DoFireGetLevelName();
-                //var eventString = $"{SequenceId}_DropFruitCompleted";
-                ////Debug.Log($" >>>>>>>>> Log GA Progression Status - Complete, {levelName}:{eventString}");
-                //GAManager.Instance.LogProgressionEvent(GAProgressionStatus.Complete, levelName, eventString);
+                TrackStep("DropFruitCompleted");
             });
     }
 

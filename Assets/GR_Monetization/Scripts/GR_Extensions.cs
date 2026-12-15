@@ -60,7 +60,7 @@ namespace GR.Essectials
                 case AdType.Rewarded:
                     return "ca-app-pub-3940256099942544/5224354917";
                 case AdType.AppOpen:
-                    return "ca-app-pub-3940256099942544/3419835294";
+                    return "ca-app-pub-3940256099942544/9257395921";
                 case AdType.NativeAd:
                     return "ca-app-pub-3940256099942544/2247696110";
                 default:

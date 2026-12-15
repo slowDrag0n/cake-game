@@ -130,11 +130,7 @@ public class Level : MonoBehaviour
 
     public void RunQuickAd()
     {
-        // TODO (Ads): Run the timed interstitial ad break (called from UnityEvents in the level prefabs).
-        //if(AdCaller.ins == null)
-        //    return;
-
-        //AdCaller.ins.AdBreak();
+        GameAds.PlayInterstitial(AdLocation.QuickAdBreak);
     }
 }
 

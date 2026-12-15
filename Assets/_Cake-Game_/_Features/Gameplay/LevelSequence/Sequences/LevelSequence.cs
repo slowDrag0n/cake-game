@@ -1,3 +1,4 @@
+using GR.UserEventsTracker;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -26,6 +27,15 @@ public class LevelSequence : MonoBehaviour
 
         OnSequenceDone?.Invoke();
         Debug.Log("Sequence Done: " + SequenceId);
+    }
+
+    /// <summary>Logs a step of this sequence, e.g. "Seq_1_CakePaintStarted", with the current level number.</summary>
+    public void TrackStep(string step)
+    {
+        EventsTracker.Instance?.TrackEvent($"{SequenceId}_{step}", new Dictionary<string, string>
+        {
+            { "levNum", (Profile.Level + 1).ToString() }
+        });
     }
 
     public void ResetLocalTransform(Transform t)

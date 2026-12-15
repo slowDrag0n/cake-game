@@ -4,8 +4,6 @@ using Firebase;
 using Firebase.Analytics;
 using Firebase.RemoteConfig;
 using GR.Debugger;
-using Unity.Android.Gradle.Manifest;
-using Unity.VisualScripting;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
@@ -112,14 +110,32 @@ namespace GR.Monetization.AdsManagement
                 OnRemoteConfigDataLoad?.Invoke();
                 GR_Debugger.LogDebug("Remote Config Fetching Complete");
             }
+            // Result == false is not an error: the fetch worked but there was nothing new to activate.
+            else if (HasRemoteValues())
+            {
+                OnRemoteConfigDataLoad?.Invoke();
+                GR_Debugger.LogDebug("Remote Config is up to date, using the values already on the device");
+            }
             else
             {
                 OnRemoteConfigDataFailed?.Invoke();
-                GR_Debugger.LogError("Remote Config Fetching Failed");
+                Debug.LogWarning($"Remote Config has no values for this app (last fetch: {_remoteConfig.Info.LastFetchStatus}). " +
+                                 "Check that the parameters are published in the Firebase console. Using the last saved or default values.");
             }
 
         }
 
+
+        private static bool HasRemoteValues()
+        {
+            foreach (var pair in _remoteConfig.AllValues)
+            {
+                if (pair.Value.Source == ValueSource.RemoteValue)
+                    return true;
+            }
+
+            return false;
+        }
 
         //private static void GetRemoteConfigurations()
         //{

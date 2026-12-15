@@ -12,16 +12,14 @@ public class LoadingPanel : UiPanel
 
     private void OnEnable()
     {
-        // TODO (Ads): Show big banner after init delay while loading.
-        //if(!Profile.FirstTimeFlag)
-            //AdsManager.Ins.ShowBigBannerAdAfterInitDelay();
+        if(!Profile.FirstTimeFlag)
+            GameAds.ShowMrec(AdLocation.LoadingPanel);
     }
 
     private void OnDisable()
     {
-        // TODO (Ads): Hide big banner when loading finishes.
-        //if(!Profile.FirstTimeFlag)
-            //AdsManager.Ins.HideBigBannerAd();
+        if(!Profile.FirstTimeFlag)
+            GameAds.HideMrec();
     }
 
     private void Start()

@@ -13,7 +13,7 @@ namespace GR.Monetization.AdsManagement
     public class AdsManager : MonoBehaviour
     {
         public static AdsManager Instance;
-        public static bool BlockInterstitials, BlockBanner,
+        public static bool BlockInterstitials, BlockBanner, BlockMrec, BlockAppOpen,
             CanCheckAdButtonAdAvailability, ShowingAppOpen, AdsRemoved, CantShowAppOpen;
 
         #region Fields 
@@ -55,6 +55,11 @@ namespace GR.Monetization.AdsManagement
 
         internal int AdAtLevel;
 
+        private const string FirstUserSessionDoneKey = "FirstUserSessionDone";
+        internal bool IsFirstSession;
+        private bool _firstInterstitialShown;
+        private int _firstSessionInterDelay;
+
         private float _rewardedAdStartTime, bannerRecallTimer;
         private bool _mostFrequentRewardWatched, _canShowNextAppOpen, _showAppOpenOnLoad;
         #endregion
@@ -82,13 +87,20 @@ namespace GR.Monetization.AdsManagement
             _showAppOpenOnLoad = adsSettings.showAppOpenOnStartUp;
             BlockInterstitials = adsSettings.blockInterstitials;
             BlockBanner = adsSettings.blockBanner;
+            BlockMrec = false;
+            BlockAppOpen = false;
+
+            IsFirstSession = PlayerPrefs.GetInt(FirstUserSessionDoneKey, 0) == 0;
+            PlayerPrefs.SetInt(FirstUserSessionDoneKey, 1);
+            _firstSessionInterDelay = new MonetizationAbTestJson().firstSessionInterDelay;
+
             _rewardedRecheckingTimer = adsSettings.rewardedAdRecheckTime;
             bannerRecallTimer = adsSettings.bannerRecheckTimer;
             _canShowNextAppOpen = true;
             admobBannerisVisible = false;
             admobMrecIsVisible = false;
 
-            if ("" != Application.identifier)
+            if ("com.bbc.cake.making.games" != Application.identifier)
             {
                 GR_Debugger.LogDebug("Package Id Didn't matched");
                 Application.Quit();
@@ -117,8 +129,22 @@ namespace GR.Monetization.AdsManagement
             GR_Debugger.LogDebug("Ad Test Variant:" + test.testVariant);
             GR_Debugger.LogDebug("Ad Gap:" + test.adGap);
             GR_Debugger.LogDebug("Ad Level_NumberForAd:" + test.adAtLevel);
+            GR_Debugger.LogDebug("App Open:" + test.isAppOpenEnabled + " Banner:" + test.isBannerOn +
+                                 " Interstitial:" + test.isInterstitialOn + " Mrec:" + test.isMRecOn);
+            GR_Debugger.LogDebug("First Session Inter Delay:" + test.firstSessionInterDelay);
+            GR_Debugger.LogDebug("User Inactivity Timer:" + test.userInactivityTimer);
             adsSettings.interstitialGap = test.adGap;
+            adsSettings.IdleAdTime = test.userInactivityTimer;
             AdAtLevel = test.adAtLevel;
+            _firstSessionInterDelay = test.firstSessionInterDelay;
+
+            BlockAppOpen = !test.isAppOpenEnabled;
+            BlockInterstitials = adsSettings.blockInterstitials || !test.isInterstitialOn;
+            BlockBanner = adsSettings.blockBanner || !test.isBannerOn;
+            BlockMrec = !test.isMRecOn;
+            if (BlockBanner) HideBanner();
+            if (BlockMrec) HideMrec();
+
             ResetAdTimer();
         }
 
@@ -564,6 +590,11 @@ namespace GR.Monetization.AdsManagement
         bool isAdmobMrec;
         public void ShowMrec(AdLocation Placement)
         {
+            if (BlockMrec)
+            {
+                GR_Debugger.LogDebug("Mrec is blocked from Remote Config");
+                return;
+            }
 
             if (AdsRemoved)
             {
@@ -710,6 +741,7 @@ namespace GR.Monetization.AdsManagement
             if (adsGapOver)
             {
                 BlockNextAppOpen();
+                _firstInterstitialShown = true;
 
                 if (adsSettings.interstitialAdPriority is AdSdkType.Admob)
                 {
@@ -767,7 +799,7 @@ namespace GR.Monetization.AdsManagement
         public void ResetAdTimer()
         {
             GR_Debugger.LogDebug("Ad Timer Reset");
-            adGapTimer = adsSettings.interstitialGap;
+            adGapTimer = IsFirstSession && !_firstInterstitialShown ? _firstSessionInterDelay : adsSettings.interstitialGap;
             adsGapOver = false;
             ResetIdleTimer();
             ResetAutoPlayAdTimer();
@@ -905,7 +937,7 @@ namespace GR.Monetization.AdsManagement
 #if UNITY_EDITOR
             return;
 #endif
-            if (CantShowAppOpen) return;
+            if (CantShowAppOpen || BlockAppOpen) return;
 
             if (AdsRemoved)
             {

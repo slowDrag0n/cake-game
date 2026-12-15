@@ -1,5 +1,6 @@
 using DG.Tweening;
-//using GameAnalyticsSDK;
+using ByteBrewSDK;
+using GR.UserEventsTracker;
 using UnityEngine;
 
 public class LevelController : MonoBehaviour
@@ -69,8 +70,7 @@ public class LevelController : MonoBehaviour
 
         StartLevel();
 
-        // TODO (Analytics): Log level start.
-        //GAManager.Instance.LogLevelStart(Profile.Level+1);
+        EventsTracker.Instance?.TrackLevelProgressionStatus(ByteBrewProgressionTypes.Started, Profile.Level + 1);
     }
 
     void StartLevel()
@@ -96,8 +96,7 @@ public class LevelController : MonoBehaviour
 
         _gameOver = true;
 
-        // TODO (Analytics): Log level end (win).
-        //GAManager.Instance.LogLevelEnd(Profile.Level+1, true);
+        EventsTracker.Instance?.TrackLevelProgressionStatus(ByteBrewProgressionTypes.Completed, Profile.Level + 1);
 
         Profile.Level += 1;
         LoadLevel(Profile.Level);
@@ -117,10 +116,8 @@ public class LevelController : MonoBehaviour
         {
             EventManager.DoFireShowUiEvent(UiType.LevelFail);
 
-            // TODO (Analytics): Log level end (fail).
-            //AnalyticsManager.Instance.LogLevelEnd(Profile.Level, false);
-            // TODO (Ads): Show interstitial on level fail.
-            //AdsManager.Ins.ShowInterstitialAd();
+            EventsTracker.Instance?.TrackLevelProgressionStatus(ByteBrewProgressionTypes.Failed, Profile.Level + 1);
+            GameAds.PlayInterstitial(AdLocation.FailPanel);
         });
 
         Profile.LevelsFinishedCounter++;

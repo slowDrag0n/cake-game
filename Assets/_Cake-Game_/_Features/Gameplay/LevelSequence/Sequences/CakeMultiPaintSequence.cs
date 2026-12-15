@@ -1,5 +1,4 @@
 using DG.Tweening;
-//using GameAnalyticsSDK;
 using JetBrains.Annotations;
 using Lean.Common;
 using Lean.Touch;
@@ -153,11 +152,7 @@ public class CakeMultiPaintSequence : LevelSequence
         // log analytics event for icing paint only once per level sequence
         if(!hasLoggedIcingPaintAnalytics)
         {
-            // TODO (Analytics): Log progression Start event "{SequenceId}_CakePaintStarted".
-            //var levelName = EventManager.DoFireGetLevelName();
-            //var eventString = $"{SequenceId}_CakePaintStarted";
-            ////Debug.Log($" >>>>>>>>> Log GA Progression Status - Start, {levelName}:{eventString}");
-            //GAManager.Instance.LogProgressionEvent(GAProgressionStatus.Start, levelName, eventString);
+            TrackStep("CakePaintStarted");
 
             hasLoggedIcingPaintAnalytics = true;
         }

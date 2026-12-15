@@ -50,13 +50,13 @@ MonoBehaviour:
       testName: Monetization Testing
       testStrings:
       - "{\r\n  \"testVariant\": \"Default\",\r\n  \"adGap\": 60,\r\n  \"adAtLevel\":
-        2,\r\n  \"isAutoInt\": true\r\n}"
+        2,\r\n  \"isAutoInt\": true,\r\n  \"isAppOpenEnabled\": true,\r\n  \"isBannerOn\": true,\r\n  \"isInterstitialOn\": true,\r\n  \"isMRecOn\": true,\r\n  \"firstSessionInterDelay\": 50,\r\n  \"userInactivityTimer\": 20\r\n}"
       - "{\r\n  \"testVariant\": \"High_Frequency\",\r\n  \"adGap\": 30,\r\n  \"adAtLevel\":
-        1,\r\n  \"isAutoInt\": true\r\n}"
+        1,\r\n  \"isAutoInt\": true,\r\n  \"isAppOpenEnabled\": true,\r\n  \"isBannerOn\": true,\r\n  \"isInterstitialOn\": true,\r\n  \"isMRecOn\": true,\r\n  \"firstSessionInterDelay\": 50,\r\n  \"userInactivityTimer\": 20\r\n}"
       - "{\r\n  \"testVariant\": \"Low_Frequency\",\r\n  \"adGap\": 180,\r\n  \"adAtLevel\":
-        4,\r\n  \"isAutoInt\": false\r\n}"
+        4,\r\n  \"isAutoInt\": false,\r\n  \"isAppOpenEnabled\": true,\r\n  \"isBannerOn\": true,\r\n  \"isInterstitialOn\": true,\r\n  \"isMRecOn\": true,\r\n  \"firstSessionInterDelay\": 50,\r\n  \"userInactivityTimer\": 20\r\n}"
       - "{\r\n  \"testVariant\": \"Balanced\",\r\n  \"adGap\": 90,\r\n  \"adAtLevel\":
-        3,\r\n  \"isAutoInt\": true\r\n}"
+        3,\r\n  \"isAutoInt\": true,\r\n  \"isAppOpenEnabled\": true,\r\n  \"isBannerOn\": true,\r\n  \"isInterstitialOn\": true,\r\n  \"isMRecOn\": true,\r\n  \"firstSessionInterDelay\": 50,\r\n  \"userInactivityTimer\": 20\r\n}"
     - AbTestType: 2
       testName: Revenue Stats Testing
       testStrings:

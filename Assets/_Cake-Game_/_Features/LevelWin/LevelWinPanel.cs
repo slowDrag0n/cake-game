@@ -43,9 +43,7 @@ public class LevelWinPanel : UiPanel
         _winSprite = (Sprite)uiData;
         LevelWinImage.sprite = _winSprite;
 
-        // TODO (Ads): Swap banner for big banner when the win panel opens.
-        //AdsManager.Ins.HideBannerAd();
-        //AdsManager.Ins.ShowBigBannerAd(GoogleMobileAds.Api.AdPosition.Center);
+        GameAds.ShowMrec(AdLocation.WinPanel);
     }
 
     void OnClicked_ContinueBtn()
@@ -62,13 +60,10 @@ public class LevelWinPanel : UiPanel
 
         EventManager.DoFireHideUiEvent(UiType.LevelWin);
 
-        // TODO (Ads): Swap big banner back to banner on continue.
-        //AdsManager.Ins.HideBigBannerAd();
-        //AdsManager.Ins.ShowBannerAd(BannerType.Banner);
+        GameAds.HideMrec();
 
-        // TODO (Ads): Show interstitial every 3rd finished level on continue.
-        //if(Profile.LevelsFinishedCounter % 3 == 0)
-        //    AdsManager.Ins.ShowInterstitialAd();
+        if(Profile.LevelsFinishedCounter % 3 == 0)
+            GameAds.PlayInterstitial(AdLocation.WinPanel);
     }
 
     void OnClicked_RetryBtn()
@@ -85,13 +80,10 @@ public class LevelWinPanel : UiPanel
 
         EventManager.DoFireHideUiEvent(UiType.LevelWin);
 
-        // TODO (Ads): Swap big banner back to banner on retry.
-        //AdsManager.Ins.HideBigBannerAd();
-        //AdsManager.Ins.ShowBannerAd(BannerType.Banner);
+        GameAds.HideMrec();
 
-        // TODO (Ads): Show interstitial every 3rd finished level on retry.
-        //if(Profile.LevelsFinishedCounter % 3 == 0)
-        //    AdsManager.Ins.ShowInterstitialAd();
+        if(Profile.LevelsFinishedCounter % 3 == 0)
+            GameAds.PlayInterstitial(AdLocation.WinPanel);
     }
 
     void OnClicked_BackBtn()
@@ -100,15 +92,14 @@ public class LevelWinPanel : UiPanel
 
         EventManager.DoFireShowUiEvent(UiType.LevelSelection);
 
-        // TODO (Ads): Hide big banner on back.
-        //AdsManager.Ins.HideBigBannerAd();
+        GameAds.HideMrec();
     }
 
     void OnClicked_RewardAdMultiplier()
     {
         SoundController.Instance.PlaySound(SoundType.Click);
 
-        // TODO (Ads): Show rewarded ad, then grant the multiplied reward.
+        // TODO (Ads): Wrap in GameAds.PlayRewarded once the panel knows the earned coins (_earnedCoinsGems no longer exists).
         //AdsManager.Ins.ShowRewardAd(() =>
         //{
         //    MultiplierPanel.ClaimWithAdButton.onClick.RemoveAllListeners();

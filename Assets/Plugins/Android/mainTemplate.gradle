@@ -1,6 +1,5 @@
 apply plugin: 'com.android.library'
 apply from: '../shared/keepUnitySymbols.gradle'
-apply from: '../shared/common.gradle'
 **APPLY_PLUGINS**
 
 dependencies {
@@ -63,7 +62,7 @@ android {
     ndkPath "**NDKPATH**"
     ndkVersion "**NDKVERSION**"
     compileSdk **APIVERSION**
-    buildToolsVersion "**BUILDTOOLS**"
+    buildToolsVersion = "**BUILDTOOLS**"
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

@@ -29,4 +29,11 @@ public class ScaleAnimation : MonoBehaviour
             .Append(transform.DOScale(originalScale, ScaleDownDuration).SetEase(ScaleDownEase))
             .SetLoops(-1);
     }
+
+    private void OnDisable()
+    {
+        // Also runs when the object is destroyed. The loop never ends by itself, so it has to be stopped here.
+        seq.Kill();
+        seq = null;
+    }
 }

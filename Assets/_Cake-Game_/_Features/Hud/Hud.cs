@@ -1,3 +1,4 @@
+using GR.UserEventsTracker;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -60,16 +61,15 @@ public class Hud : UiPanel
     {
         SoundController.Instance.PlaySound(SoundType.Click);
 
-        // TODO (Ads): Show rewarded ad, then skip the level on reward. Skips for free until ads are back.
-        //AdsManager.Ins.ShowRewardAd(() =>
-        //{
-        //update level and close ui
-        int lv = Profile.Level + 1;
-        Profile.Level = lv;
-        EventManager.DoFireStartGame(lv);
+        GameAds.PlayRewarded(() =>
+        {
+            //update level and close ui
+            int lv = Profile.Level + 1;
+            Profile.Level = lv;
+            EventManager.DoFireStartGame(lv);
 
-        EventManager.DoFireHideUiEvent(UiType.LevelFail);
-        //});
+            EventManager.DoFireHideUiEvent(UiType.LevelFail);
+        }, AdLocation.SkipLevel);
     }
 
     private void OnClick_RetryBtn()
@@ -78,21 +78,19 @@ public class Hud : UiPanel
 
         EventManager.DoFireStartGame(Profile.Level);
 
-        // TODO (Analytics): Log "level_retry" event from the HUD.
-        //AnalyticsManager.Instance.LogEvent("level_retry", "hud_retry", Profile.Level.ToString());
-        // TODO (Ads): Show interstitial on HUD retry.
-        //AdsManager.Ins.ShowInterstitialAd();
+        EventsTracker.Instance?.TrackEvent("level_retry", new Dictionary<string, string>
+        {
+            { "source", "hud_retry" },
+            { "levNum", (Profile.Level + 1).ToString() }
+        });
+
+        GameAds.PlayInterstitial(AdLocation.HudRetry);
     }
 
     private void OnClick_HintBtn()
     {
         SoundController.Instance.PlaySound(SoundType.Click);
 
-        // TODO (Ads): Show rewarded ad, then show the hint on reward. Hint is free until ads are back.
-        //AdsManager.Ins.ShowRewardAd(() =>
-        //{
-        //SoundController.Instance.PlaySound(SoundType.Hint);
-        EventManager.DoFireShowLevelTutorial();
-        //});
+        GameAds.PlayRewarded(() => EventManager.DoFireShowLevelTutorial(), AdLocation.Hint);
     }
 }

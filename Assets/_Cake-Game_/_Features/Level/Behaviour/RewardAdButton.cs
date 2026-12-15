@@ -36,14 +36,6 @@ public class RewardAdButton : MonoBehaviour
             return;
         }
 
-        // TODO - Reward ad here calls OnRewardSuccess on completing ad
-        // TODO (Ads): Show the rewarded ad again and grant the reward only when it completes. Free until ads are back.
-        //AdsManager.instance.ShowRewardedAd(delegate { OnRewardSuccess?.Invoke(); });
-        OnRewardSuccess?.Invoke();
-
-        //AdsManager.Ins?.ShowRewardAd(() =>
-        //{
-        //    OnRewardSuccess?.Invoke();
-        //});
+        GameAds.PlayRewarded(() => OnRewardSuccess?.Invoke(), AdLocation.RewardButton);
     }
 }

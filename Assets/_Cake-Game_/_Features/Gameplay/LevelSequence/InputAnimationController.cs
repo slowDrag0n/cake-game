@@ -1,5 +1,4 @@
 using DG.Tweening;
-//using GameAnalyticsSDK;
 using Lean.Touch;
 using UnityEngine;
 using UnityEngine.Events;
@@ -42,12 +41,9 @@ public class InputAnimationController : MonoBehaviour
 
             DOVirtual.DelayedCall(OnCompleteDelay, delegate { OnComplete?.Invoke(); });
 
-            // TODO (Analytics): Log progression Complete event "{SequenceId}_HandAnimCompleted".
-            //var levelName = EventManager.DoFireGetLevelName();
-            //var seq = GetComponentInParent<LevelSequence>();
-            //var eventString = $"{seq.SequenceId}_HandAnimCompleted";
-            ////Debug.Log($" >>>>>>>>> Log GA Progression Status - Complete, {levelName}:{eventString}");
-            //GAManager.Instance.LogProgressionEvent(GAProgressionStatus.Start, levelName, eventString);
+            var seq = GetComponentInParent<LevelSequence>(true);
+            if(seq != null)
+                seq.TrackStep("HandAnimCompleted");
         }
     }
 
@@ -63,18 +59,15 @@ public class InputAnimationController : MonoBehaviour
             OnStart?.Invoke(); _hasStarted = true;
         }
 
-        // TODO (Analytics): Log progression Start event "{SequenceId}_HandAnimStarted" (once per sequence).
-        //// log analytics event for icing paint only once per level sequence
-        //if(!hasLoggedConeAnalytics)
-        //{
-        //    var levelName = EventManager.DoFireGetLevelName();
-        //    var seq = GetComponentInParent<LevelSequence>();
-        //    var eventString = $"{seq.SequenceId}_HandAnimStarted";
-        //    //Debug.Log($" >>>>>>>>> Log GA Progression Status - Start, {levelName}:{eventString}");
-        //    GAManager.Instance.LogProgressionEvent(GAProgressionStatus.Start, levelName, eventString);
+        // log analytics event only once per level sequence
+        if(!hasLoggedConeAnalytics)
+        {
+            var seq = GetComponentInParent<LevelSequence>(true);
+            if(seq != null)
+                seq.TrackStep("HandAnimStarted");
 
-        //    hasLoggedConeAnalytics = true;
-        //}
+            hasLoggedConeAnalytics = true;
+        }
     }
 
     public void StopMixing()

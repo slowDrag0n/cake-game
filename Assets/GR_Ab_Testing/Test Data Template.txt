@@ -4,7 +4,13 @@ Json String:
   "testVariant": "Default",
   "adGap": 60,
   "adAtLevel": 2,
-  "isAutoInt": true
+  "isAutoInt": true,
+  "isAppOpenEnabled": true,
+  "isBannerOn": true,
+  "isInterstitialOn": true,
+  "isMRecOn": true,
+  "firstSessionInterDelay": 50,
+  "userInactivityTimer": 20
 }
 
 Key:Revenue_Test
