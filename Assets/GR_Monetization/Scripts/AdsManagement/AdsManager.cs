@@ -268,6 +268,8 @@ namespace GR.Monetization.AdsManagement
         #region Properties
         public bool InterstitialAdAvailable => (Instance.admob.HasInterstitial(false) || Instance.applovin.HasInterstitial(false));
         public bool InterstitialAdAvailableIfNotDoRequest => (Instance.admob.HasInterstitial(true) || Instance.applovin.HasInterstitial(true));
+        /// <summary>True when PlayInterstitialAd would show an ad right now. Requests one if none is loaded.</summary>
+        public bool CanPlayInterstitial => !BlockInterstitials && !AdsRemoved && InterstitialAdAvailableIfNotDoRequest && adsGapOver;
         public bool RewardedAdAvailable => (Instance.admob.HasRewarded(false) || Instance.applovin.HasRewarded(false));
         private Action<bool> RewardCompleted { get; set; }
 

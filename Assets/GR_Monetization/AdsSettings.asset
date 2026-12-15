@@ -44,7 +44,7 @@ MonoBehaviour:
   autoplayInterstitial: 0
   showBannerOnLoad: 1
   showAppOpenOnStartUp: 0
-  testAds: 1
+  testAds: 0
   AllowtoCheckRewardedad: 1
   ShowInterOnUnpause: 0
   rewardedAdRecheckTime: 30

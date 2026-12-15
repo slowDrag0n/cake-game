@@ -30,16 +30,19 @@ public static class GameAds
         AdsManager.Instance.ShowBanner();
     }
 
-    /// <summary>Plays an interstitial if the ad gap is over and the player reached the remote config "adAtLevel".</summary>
+    /// <summary>
+    /// Shows the 3-2-1 "Ad Break" screen and then an interstitial. Does nothing when no ad can play:
+    /// none loaded, ad gap not over, or the player has not reached the remote config "adAtLevel".
+    /// </summary>
     public static void PlayInterstitial(AdLocation placement)
     {
-        if(AdsManager.Instance == null)
+        if(AdsManager.Instance == null || Profile.Level + 1 < AdsManager.Instance.AdAtLevel)
             return;
 
-        if(Profile.Level + 1 < AdsManager.Instance.AdAtLevel)
+        if(!AdsManager.Instance.CanPlayInterstitial)
             return;
 
-        AdsManager.Instance.PlayInterstitialAd(placement);
+        QuickAdScreen.Show(() => AdsManager.Instance.PlayInterstitialAd(placement));
     }
 
     /// <summary>Plays a rewarded ad. onReward is only called when the ad was completed.</summary>
