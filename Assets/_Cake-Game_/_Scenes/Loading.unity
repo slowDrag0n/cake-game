@@ -119,6 +119,46 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &209304467
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 209304468}
+  - component: {fileID: 209304469}
+  m_Layer: 0
+  m_Name: AudioListener
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &209304468
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 209304467}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 540, y: 1170, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!81 &209304469
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 209304467}
+  m_Enabled: 1
 --- !u!1 &246020854
 GameObject:
   m_ObjectHideFlags: 0
@@ -254,7 +294,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fcc0eb070b25c0b47bf5cb375c6b98df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FirebaseHandler
-  jsonValue: 
+  levelOrderJson: 
   orderLevels: 
 --- !u!114 &246020863
 MonoBehaviour:
@@ -524,6 +564,10 @@ PrefabInstance:
     - target: {fileID: 114179903453641630, guid: a3267720e82aa41c1a05ab29824902b4, type: 3}
       propertyPath: appToken
       value: jfp0bd0b23nk
+      objectReference: {fileID: 0}
+    - target: {fileID: 114179903453641630, guid: a3267720e82aa41c1a05ab29824902b4, type: 3}
+      propertyPath: logLevel
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 114179903453641630, guid: a3267720e82aa41c1a05ab29824902b4, type: 3}
       propertyPath: startManually
@@ -920,14 +964,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoundController
       objectReference: {fileID: 0}
-    - target: {fileID: 7257019752043908483, guid: f56633de4d1b55d42b7fa8f3f426e210, type: 3}
-      propertyPath: Bgms.Array.data[0].Volume
-      value: 0.697
-      objectReference: {fileID: 0}
-    - target: {fileID: 7257019752043908483, guid: f56633de4d1b55d42b7fa8f3f426e210, type: 3}
-      propertyPath: Sounds.Array.data[13].Volume
-      value: 0.697
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1203,6 +1239,7 @@ MonoBehaviour:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 209304468}
   - {fileID: 645959650}
   - {fileID: 246020855}
   - {fileID: 291443747}

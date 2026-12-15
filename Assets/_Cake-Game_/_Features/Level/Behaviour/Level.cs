@@ -130,10 +130,10 @@ public class Level : MonoBehaviour
 
     public void RunQuickAd()
     {
-        // TODO - Interstitial ad here...
-        AdCaller.ins.AdBreak();
+        if(AdCaller.ins == null)
+            return;
 
-        //AdsManager.Ins.QuickAd.RunQuickAd();
+        AdCaller.ins.AdBreak();
     }
 }
 

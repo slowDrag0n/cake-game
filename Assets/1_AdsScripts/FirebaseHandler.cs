@@ -25,6 +25,7 @@ public class FirebaseHandler : MonoBehaviour
     public string levelOrderJson;
     public static int adTimer = 30;
     public static int userInactivityTimer = 20;
+    public static int firstSessionInterDelay = 50;
     public int[] orderLevels;
 
     FirebaseApp app = null;
@@ -78,7 +79,8 @@ public class FirebaseHandler : MonoBehaviour
             { "isMRecOn"                , true },
             { "levelOrderJson"          , "[0,1,2]" },
             { "TakeAdTimer_st"          , "30" },
-            { "userInactivityTimer_st"  , "20" }
+            { "userInactivityTimer_st"  , "20" },
+            { "firstSessionInterDelay"  , "50" }
         };
 
         FirebaseRemoteConfig.DefaultInstance.SetDefaultsAsync(defaults)
@@ -145,6 +147,7 @@ public class FirebaseHandler : MonoBehaviour
         levelOrderJson = config.GetValue("levelOrderJson").StringValue;
         adTimer = int.Parse(config.GetValue("TakeAdTimer_st").StringValue);
         userInactivityTimer = int.Parse(config.GetValue("userInactivityTimer_st").StringValue);
+        firstSessionInterDelay = int.Parse(config.GetValue("firstSessionInterDelay").StringValue);
 
         isRemoteConfigReady = true;
 
@@ -162,6 +165,7 @@ public class FirebaseHandler : MonoBehaviour
         DebugLog("JSON : " + levelOrderJson);
         DebugLog("Ad Timer : " + adTimer);
         DebugLog("Inactivity Timer : " + userInactivityTimer);
+        DebugLog("First Inter Delay : " + firstSessionInterDelay);
     }
 
     void DebugLog(string message)

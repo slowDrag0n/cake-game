@@ -16,7 +16,7 @@ public class LevelEndingSequence : LevelSequence
         base.Start();
 
         LevelCharacter levelChar = EventManager.DoFireGetLevelCharacter();
-        //CharImage.sprite = levelChar.LevelEndPose;
+        CharImage.sprite = levelChar.LevelEndPose;
 
         foreach(Transform item in EndingCakeChildren)
         {

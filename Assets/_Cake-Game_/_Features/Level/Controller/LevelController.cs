@@ -42,7 +42,7 @@ public class LevelController : MonoBehaviour
 
         LoadLevel(levelToLoad);
 
-        SoundController.Instance.PlayBgm();
+        //SoundController.Instance.PlayBgm();
     }
 
     void LoadLevel(int levelIndex)

@@ -12,17 +12,16 @@ namespace ScratchCardAsset.Core
 	{
 		public bool IsScratched;
 
-		private ScratchCard scratchCard;
+		private readonly ScratchCard scratchCard;
 		private Mesh meshHole;
 		private Mesh meshLine;
 		private CommandBuffer commandBuffer;
-		private RenderTargetIdentifier rti;
 		private Bounds localBounds;
-		private Vector2 imageSize;
-
-		private const string MaskTexProperty = "_MaskTex";
-		private const string MainTexProperty = "_MainTex";
-		private const string SourceTexProperty = "_SourceTex";
+		
+		private List<Vector3> positions = new List<Vector3>();
+		private List<Color> colors = new List<Color>();
+		private List<int> indices = new List<int>();
+		private List<Vector2> uv = new List<Vector2>();
 
 		public ScratchCardRenderer(ScratchCard card)
 		{
@@ -37,53 +36,37 @@ namespace ScratchCardAsset.Core
 			if (commandBuffer != null)
 			{
 				commandBuffer.Release();
+				commandBuffer = null;
 			}
+			
 			if (meshHole != null)
 			{
 				Object.Destroy(meshHole);
+				meshHole = null;
 			}
+			
 			if (meshLine != null)
 			{
 				Object.Destroy(meshLine);
+				meshLine = null;
 			}
-		}
-
-		/// <summary>
-		/// Creates RenderTexture
-		/// </summary>
-		public void CreateRenderTexture()
-		{
-			var renderTextureSize = new Vector2(imageSize.x / (float)scratchCard.RenderTextureQuality, imageSize.y / (float)scratchCard.RenderTextureQuality);
-			scratchCard.RenderTexture = new RenderTexture((int)renderTextureSize.x, (int)renderTextureSize.y, 0, RenderTextureFormat.ARGB32);
-			scratchCard.ScratchSurface.SetTexture(MaskTexProperty, scratchCard.RenderTexture);
-			scratchCard.Progress.SetTexture(MainTexProperty, scratchCard.RenderTexture);
-			if (scratchCard.Progress.HasProperty(SourceTexProperty))
-			{
-				scratchCard.Progress.SetTexture(SourceTexProperty, scratchCard.ScratchSurface.mainTexture);
-			}
-			rti = new RenderTargetIdentifier(scratchCard.RenderTexture);
 		}
 
 		private bool IsInBounds(Rect rect)
 		{
-			var upperLeft = new Vector2(rect.min.x, rect.max.y);
-			var upperRight = rect.max;
-			var bottomLeft = rect.min;
-			var bottomRight = new Vector2(rect.max.x, rect.min.y);
-			return localBounds.Contains(upperLeft) || localBounds.Contains(upperRight) ||
-			       localBounds.Contains(bottomLeft) || localBounds.Contains(bottomRight);
+			return localBounds.Intersects(new Bounds(rect.center, rect.size));
 		}
 
 		/// <summary>
 		/// Draws quad into RenderTexture
 		/// </summary>
-		public void ScratchHole(Vector2 position)
+		public void ScratchHole(Vector2 position, float pressure = 1f)
 		{
 			var positionRect = new Rect(
-				(position.x - 0.5f * scratchCard.Eraser.mainTexture.width * scratchCard.BrushScale.x) / imageSize.x,
-				(position.y - 0.5f * scratchCard.Eraser.mainTexture.height * scratchCard.BrushScale.y) / imageSize.y,
-				scratchCard.Eraser.mainTexture.width * scratchCard.BrushScale.x / imageSize.x,
-				scratchCard.Eraser.mainTexture.height * scratchCard.BrushScale.y / imageSize.y);
+				(position.x - 0.5f * scratchCard.BrushMaterial.mainTexture.width * scratchCard.BrushSize * pressure) / scratchCard.ScratchData.TextureSize.x,
+				(position.y - 0.5f * scratchCard.BrushMaterial.mainTexture.height * scratchCard.BrushSize * pressure) / scratchCard.ScratchData.TextureSize.y,
+				scratchCard.BrushMaterial.mainTexture.width * scratchCard.BrushSize * pressure / scratchCard.ScratchData.TextureSize.x,
+				scratchCard.BrushMaterial.mainTexture.height * scratchCard.BrushSize * pressure / scratchCard.ScratchData.TextureSize.y);
 
 			if (IsInBounds(positionRect))
 			{
@@ -94,34 +77,39 @@ namespace ScratchCardAsset.Core
 					new Vector3(positionRect.xMax, positionRect.yMin, 0),
 					new Vector3(positionRect.xMin, positionRect.yMin, 0)
 				};
+
 				GL.LoadOrtho();
 				commandBuffer.Clear();
-				commandBuffer.SetRenderTarget(rti);
-				commandBuffer.DrawMesh(meshHole, Matrix4x4.identity, scratchCard.Eraser);
+				commandBuffer.SetRenderTarget(scratchCard.RenderTarget);
+				commandBuffer.DrawMesh(meshHole, Matrix4x4.identity, scratchCard.BrushMaterial);
 				Graphics.ExecuteCommandBuffer(commandBuffer);
 				IsScratched = true;
 			}
 		}
 
 		/// <summary>
-		/// Draws a few quads (line) into RenderTexture
+		/// Draws many quads (line) into RenderTexture
 		/// </summary>
-		public void ScratchLine(Vector2 startPosition, Vector2 endPosition)
+		public void ScratchLine(Vector2 startPosition, Vector2 endPosition, float startPressure = 1f, float endPressure = 1f)
 		{
+			positions.Clear();
+			colors.Clear();
+			indices.Clear();
+			uv.Clear();
 			var holesCount = (int)Vector2.Distance(startPosition, endPosition) / (int)scratchCard.RenderTextureQuality;
-			var positions = new List<Vector3>();
-			var colors = new List<Color>();
-			var indices = new List<int>();
-			var uv = new List<Vector2>();
+			holesCount = Mathf.Max(1, holesCount);
 			var count = 0;
 			for (var i = 0; i < holesCount; i++)
 			{
+				var t = i / (float)Mathf.Clamp(holesCount - 1, 1, holesCount - 1);
+				var pressure = Mathf.Lerp(startPressure, endPressure, t);
 				var holePosition = startPosition + (endPosition - startPosition) / holesCount * i;
+				
 				var positionRect = new Rect(
-					(holePosition.x - 0.5f * scratchCard.Eraser.mainTexture.width * scratchCard.BrushScale.x) / imageSize.x,
-					(holePosition.y - 0.5f * scratchCard.Eraser.mainTexture.height * scratchCard.BrushScale.y) / imageSize.y,
-					scratchCard.Eraser.mainTexture.width * scratchCard.BrushScale.x / imageSize.x,
-					scratchCard.Eraser.mainTexture.height * scratchCard.BrushScale.y / imageSize.y);
+					(holePosition.x - 0.5f * scratchCard.BrushMaterial.mainTexture.width * scratchCard.BrushSize * pressure) / scratchCard.ScratchData.TextureSize.x,
+					(holePosition.y - 0.5f * scratchCard.BrushMaterial.mainTexture.height * scratchCard.BrushSize * pressure) / scratchCard.ScratchData.TextureSize.y,
+					scratchCard.BrushMaterial.mainTexture.width * scratchCard.BrushSize * pressure / scratchCard.ScratchData.TextureSize.x,
+					scratchCard.BrushMaterial.mainTexture.height * scratchCard.BrushSize * pressure / scratchCard.ScratchData.TextureSize.y);
 
 				if (IsInBounds(positionRect))
 				{
@@ -167,8 +155,8 @@ namespace ScratchCardAsset.Core
 				meshLine.colors = colors.ToArray();
 				GL.LoadOrtho();
 				commandBuffer.Clear();
-				commandBuffer.SetRenderTarget(rti);
-				commandBuffer.DrawMesh(meshLine, Matrix4x4.identity, scratchCard.Eraser);
+				commandBuffer.SetRenderTarget(scratchCard.RenderTarget);
+				commandBuffer.DrawMesh(meshLine, Matrix4x4.identity, scratchCard.BrushMaterial);
 				Graphics.ExecuteCommandBuffer(commandBuffer);
 				IsScratched = true;
 			}
@@ -176,14 +164,9 @@ namespace ScratchCardAsset.Core
 
 		public void FillRenderTextureWithColor(Color color)
 		{
-			commandBuffer.SetRenderTarget(rti);
+			commandBuffer.SetRenderTarget(scratchCard.RenderTarget);
 			commandBuffer.ClearRenderTarget(false, true, color);
 			Graphics.ExecuteCommandBuffer(commandBuffer);
-		}
-
-		public void SetImageSize(Vector2 size)
-		{
-			imageSize = size;
 		}
 	}
 }

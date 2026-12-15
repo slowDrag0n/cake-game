@@ -185,6 +185,8 @@ public class AdsManager : MonoBehaviour
     private void OnInterstitialAdFailedToDisplayEvent(string adUnitId, MaxSdkBase.ErrorInfo errorInfo, MaxSdkBase.AdInfo adInfo)
     {
         // Interstitial ad failed to display. AppLovin recommends that you load the next ad.
+        if(AdCaller.ins != null)
+            AdCaller.ins.NotifyFirstInterstitialFailedToDisplay();
         if(interRequestTime >= 3)
             return;
         interRequestTime += 1;
@@ -197,8 +199,11 @@ public class AdsManager : MonoBehaviour
         Debug.Log("Interstitial ad is dismissed=>");
         Invoke(nameof(LoadMaxInterstitial), 0.5f);
         Time.timeScale = 1;
-        AdCaller.ins.resetTime();
-
+        if(AdCaller.ins != null)
+        {
+            AdCaller.ins.ConfirmFirstInterstitialShown();
+            AdCaller.ins.resetTime();
+        }
     }
 
     private void AdRevenuePaidEvent(string adUnitId, MaxSdkBase.AdInfo impressionData)
@@ -259,6 +264,8 @@ public class AdsManager : MonoBehaviour
                 Debug.Log("Showing interstitial");
                 isPausedDuetoAd = true;
                 MaxSdk.ShowInterstitial(InterstitialAdUnitId);
+                if(AdCaller.ins != null)
+                    AdCaller.ins.NotifyFirstInterstitialShown();
             }
             //else
             //{

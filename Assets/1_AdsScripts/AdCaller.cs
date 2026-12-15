@@ -1,52 +1,82 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
-using System.Security.Permissions;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Advertisements;
-using UnityEngine.UI;
+
 public class AdCaller : MonoBehaviour
 {
 
+
+    const string FirstUserSessionDoneKey = "FirstUserSessionDone";
 
     public static AdCaller ins;
     public static int _countAds = 0;
     public float time,takeTime;
     Coroutine co;
+    bool isFirstUserSession;
+    bool firstInterstitialShown;
+    bool firstInterstitialConfirmed;
+
     private void Awake()
     {
-
         ins = this;
-
-        
+        isFirstUserSession = PlayerPrefs.GetInt(FirstUserSessionDoneKey, 0) == 0;
+        if(isFirstUserSession)
+        {
+            PlayerPrefs.SetInt(FirstUserSessionDoneKey, 1);
+            PlayerPrefs.Save();
+        }
     }
+
     public void Update()
     {
-        if (isadshow == false)
+        if(isadshow == false)
         {
             time += Time.deltaTime;
-            if (time > FirebaseHandler.adTimer)
+            if(time > RequiredDelay())
             {
                 isadshow = true;
             }
         }
     }
+
+    int RequiredDelay()
+    {
+        if(isFirstUserSession && !firstInterstitialShown)
+            return FirebaseHandler.firstSessionInterDelay;
+        return FirebaseHandler.adTimer;
+    }
+
+    public void NotifyFirstInterstitialShown()
+    {
+        firstInterstitialShown = true;
+    }
+
+    public void NotifyFirstInterstitialFailedToDisplay()
+    {
+        if(isFirstUserSession && !firstInterstitialConfirmed)
+            firstInterstitialShown = false;
+    }
+
+    public void ConfirmFirstInterstitialShown()
+    {
+        firstInterstitialConfirmed = true;
+        firstInterstitialShown = true;
+    }
+
     public bool isadshow;
     bool flag = true;
-   
-    
 
     //fornextlevel
     public void callads()
     {
-        if (isadshow == true)
+        if(isadshow == true)
         {
             callads2();
         }
     }
     public void ShowAds(bool val, Ping p)
     {
-        if (val)
+        if(val)
         {
             try
             {
@@ -55,11 +85,11 @@ public class AdCaller : MonoBehaviour
             catch
             {
                 //catch
-             
+
             }
         }
     }
-   
+
     public void resetTime()
     {
         time = 0;
@@ -72,12 +102,12 @@ public class AdCaller : MonoBehaviour
     public IEnumerator ShowAdAfterCountdownCo()
     {
         Debug.Log("Loading" + isadshow);
-        if (isadshow == true)
+        if(isadshow == true)
         {
-            if (Application.internetReachability != NetworkReachability.NotReachable)
+            if(Application.internetReachability != NetworkReachability.NotReachable)
             {
                 //if (AdmobIntilization.Instance.HasAdmobInterstialAvaible() || AdsManager.instance.isMaxReady())
-                if (AdsManager.instance.isMaxReady())
+                if(AdsManager.instance.isMaxReady())
                 {
                     loadingtxt.text = "3";
                     adloadingPanel.SetActive(true);
@@ -94,20 +124,36 @@ public class AdCaller : MonoBehaviour
 
     public void AdBreak()
     {
+        if(this == null || !isActiveAndEnabled)
+            return;
+
+        if(!isadshow)
+            return;
+
         StartCoroutine(ShowAdAfterCountdownCo());
     }
 
     public static void callads2()
     {
-        if (PlayerPrefs.GetInt("NoAds") == 1) return;
+        if(PlayerPrefs.GetInt("NoAds") == 1) return;
 
-        if (PlayerPrefs.GetInt("RemoveAds") == 0)
+        if(PlayerPrefs.GetInt("RemoveAds") == 0)
         {
-            if (Application.internetReachability != NetworkReachability.NotReachable)
+            if(Application.internetReachability != NetworkReachability.NotReachable)
             {
                 AdsManager.instance.ShowInterstitial();
             }
         }
     }
 
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+    }
+
+    private void OnDestroy()
+    {
+        if(ins == this)
+            ins = null;
+    }
 }

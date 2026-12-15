@@ -32,6 +32,8 @@ public class LoadingController : MonoBehaviour
     public void StartLoading()
     {
         StartCoroutine(LoadGameCo());
+
+        SoundController.Instance.PlayBgm();
     }
 
     IEnumerator LoadGameCo()

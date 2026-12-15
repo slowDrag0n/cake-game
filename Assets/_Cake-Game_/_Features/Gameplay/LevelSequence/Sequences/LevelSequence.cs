@@ -18,6 +18,12 @@ public class LevelSequence : MonoBehaviour
 
     protected virtual void OnDisable()
     {
+        if(!Application.isPlaying)
+            return;
+
+        if(!gameObject.scene.IsValid() || !gameObject.scene.isLoaded)
+            return;
+
         OnSequenceDone?.Invoke();
         Debug.Log("Sequence Done: " + SequenceId);
     }

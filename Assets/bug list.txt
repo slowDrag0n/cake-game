@@ -1,0 +1,4 @@
+- mixer flickering at start
+- lv2 mizer animatin improve
+- lv2 dough machince flickering
+- ad screen opacity increase

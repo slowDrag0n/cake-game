@@ -4,13 +4,13 @@ using JetBrains.Annotations;
 using Lean.Common;
 using Lean.Touch;
 using ScratchCardAsset;
+using ScratchCardAsset.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
-using static CakeSequence;
 
 public class CakeMultiPaintSequence : LevelSequence
 {
@@ -18,10 +18,11 @@ public class CakeMultiPaintSequence : LevelSequence
     [SerializeField] EraseProgress CakePaintProgress;
 
     [Header("Cake Painting Refs")]
-    public LeanDragTranslate PaintingToolTranslator;
+    public LeanDragTranslateCustom PaintingToolTranslator;
     public LeanFingerDown    PaintingToolFingerDown;
     public LeanFingerUp      PaintingToolFingerUp;
     public Transform PaintingDragPoint;
+    public Transform PaintingPoint;
     public float PaintingToolDragDistanceThreshold = 1f;
     [Space]
     public SpriteRenderer SpoonRenderer;
@@ -46,7 +47,7 @@ public class CakeMultiPaintSequence : LevelSequence
     {
         OnSequenceStart?.Invoke();
 
-        FinalCakeScratchCard.Card.InputEnabled = false;
+        FinalCakeScratchCard.InputEnabled = false;
         PaintingToolFingerDown.gameObject.SetActive(false);
         PaintingToolFingerUp.gameObject.SetActive(false);
         PaintingToolTranslator.GetComponent<LeanConstrainLocalPosition>().enabled = false;
@@ -69,12 +70,12 @@ public class CakeMultiPaintSequence : LevelSequence
         //IcingToolRenderer.sortingOrder = 11;
 
         FinalCakeScratchCard.gameObject.SetActive(true);
-        CakePaintProgress.OnProgress += OnSpectulaDrag;
+        FinalCakeScratchCard.Progress.OnProgress += OnPaintProgressUpdate;
 
         //PaintingToolFingerDown.gameObject.SetActive(true);
         //PaintingToolFingerUp.gameObject.SetActive(true);
         paintingToolStartingPos = PaintingToolTranslator.transform.position;
-        FinalCakeScratchCard.Card.InputEnabled = true;
+        //FinalCakeScratchCard.InputEnabled = true;
         startedPainting = false;
 
         //// activate spoon and animate
@@ -83,23 +84,11 @@ public class CakeMultiPaintSequence : LevelSequence
         //PaintingToolTranslator.transform.DOMoveX(paintingToolStartingPos.x, .25f).SetEase(Ease.OutBack);
     }
 
-
-
     void AssignCakeProperties(int selectedCake)
     {
         SpoonRenderer.sprite = CakeDataProfiles[selectedCake].PaintSpoon;
         PaintInBowlRenderer.sprite = CakeDataProfiles[selectedCake].PaintInBowl;
         SetupCakeToPaint(CakeDataProfiles[selectedCake].CakePaint);
-    }
-
-    private void SetupCakeToPaint(Sprite cakeSprite)
-    {
-        FinalCakeScratchCard.gameObject.SetActive(true);
-
-        FinalCakeScratchCard.SpriteCard.GetComponent<SpriteRenderer>().sprite = cakeSprite;
-        FinalCakeScratchCard.Card.SetScratchTexture(cakeSprite.texture);
-        FinalCakeScratchCard.Card.Mode = ScratchCard.ScratchMode.Restore;
-        FinalCakeScratchCard.Card.FillInstantly();
     }
 
     //public void ShowDollCanvas()
@@ -133,6 +122,16 @@ public class CakeMultiPaintSequence : LevelSequence
     Tween moveBackPaintingToolTween;
     bool hasLoggedIcingPaintAnalytics = false;
 
+    private void SetupCakeToPaint(Sprite cakeSprite)
+    {
+        FinalCakeScratchCard.gameObject.SetActive(true);
+
+        FinalCakeScratchCard.SpriteRendererCard.GetComponent<SpriteRenderer>().sprite = cakeSprite;
+        FinalCakeScratchCard.ScratchSurfaceSprite = cakeSprite;
+        FinalCakeScratchCard.Mode = ScratchMode.Restore;
+        FinalCakeScratchCard.Card.Fill();
+    }
+
     public void PaintingToolFingerDownHandler(LeanFinger finger)
     {
         var fingerPos = Camera.main.ScreenToWorldPoint(finger.ScreenPosition);
@@ -143,12 +142,13 @@ public class CakeMultiPaintSequence : LevelSequence
         startedPainting = true;
         PaintingToolTranslator.GetComponent<LeanConstrainLocalPosition>().enabled = true;
 
-        if(fingerDistance < PaintingToolDragDistanceThreshold)
-        {
-            PaintingToolTranslator.enabled = FinalCakeScratchCard.Card.InputEnabled = true;
-            if(moveBackPaintingToolTween != null)
-                moveBackPaintingToolTween.Kill();
-        }
+        //if(fingerDistance < PaintingToolDragDistanceThreshold)
+        //{
+        PaintingToolTranslator.enabled = true;
+        FinalCakeScratchCard.InputEnabled = true;
+        if(moveBackPaintingToolTween != null)
+            moveBackPaintingToolTween.Kill();
+        //}
 
         // log analytics event for icing paint only once per level sequence
         if(!hasLoggedIcingPaintAnalytics)
@@ -164,7 +164,8 @@ public class CakeMultiPaintSequence : LevelSequence
 
     public void PaintingToolFingerUpHandler(LeanFinger finger)
     {
-        PaintingToolTranslator.enabled = FinalCakeScratchCard.Card.InputEnabled = false;
+        PaintingToolTranslator.enabled = false;
+        FinalCakeScratchCard.InputEnabled = false;
 
         if(startedPainting)
         {
@@ -172,23 +173,30 @@ public class CakeMultiPaintSequence : LevelSequence
         }
     }
 
-    public void OnSpectulaDrag(float progress)
+    public void OnPaintProgressUpdate(float progress)
     {
-        if(FinalCakeScratchCard.Progress.currentProgress < .002f)
+        if(progress < .002f)
         {
-            CakePaintProgress.OnProgress -= OnSpectulaDrag;
+            FinalCakeScratchCard.Progress.OnProgress -= OnPaintProgressUpdate;
 
-            PaintingToolTranslator.enabled = FinalCakeScratchCard.Card.InputEnabled = false;
+            PaintingToolTranslator.enabled = false;
+            FinalCakeScratchCard.InputEnabled = false;
             PaintingToolFingerDown.gameObject.SetActive(false);
             PaintingToolFingerUp.gameObject.SetActive(false);
 
             //PaintingToolTranslator.gameObject.SetActive(false);
 
-            FinalCakeScratchCard.Card.ClearInstantly();
+            FinalCakeScratchCard.ClearScratchCard();
 
             PaintingToolTranslator.transform.DOMove(paintingToolStartingPos, 1f)
                 .OnComplete(delegate { OnPaintingComplete?.Invoke(); });
         }
+    }
+
+    public void PaintCake()
+    {
+        var scratchPosition = FinalCakeScratchCard.MainCamera.WorldToScreenPoint(PaintingPoint.position);
+        FinalCakeScratchCard.Card.Input.Scratch(scratchPosition);
     }
 
     #endregion

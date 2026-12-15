@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using ScratchCardAsset.Core;
+using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine.UI;
@@ -9,62 +10,86 @@ namespace ScratchCardAsset.Editor
 	[CustomEditor(typeof(ScratchCardManager))]
 	public class ScratchCardManagerInspector : UnityEditor.Editor
 	{
-		private SerializedProperty camera;
-		private SerializedProperty renderType;
+		#region Fields
+
 		private SerializedProperty card;
-		private SerializedProperty mode;
-		private SerializedProperty scratchSprite;
-		private SerializedProperty eraseTexture;
-		private SerializedProperty eraseTextureScale;
-		private SerializedProperty inputEnabled;
 		private SerializedProperty progress;
-		private SerializedProperty mesh;
-		private SerializedProperty sprite;
-		private SerializedProperty image;
+		private SerializedProperty renderType;
+		private SerializedProperty meshCard;
+		private SerializedProperty spriteCard;
+		private SerializedProperty imageCard;
 		private SerializedProperty hasAlpha;
+		private SerializedProperty mode;
+		private SerializedProperty camera;
+		private SerializedProperty scratchSprite;
+		private SerializedProperty progressAccuracy;
+		private SerializedProperty brushTexture;
+		private SerializedProperty brushSize;
+		private SerializedProperty brushOpacity;
+		private SerializedProperty inputEnabled;
+		private SerializedProperty usePressure;
+		private SerializedProperty checkCanvasRaycasts;
+		private SerializedProperty canvasesForRaycastsBlocking;
 		private SerializedProperty maskShader;
 		private SerializedProperty brushShader;
 		private SerializedProperty maskProgressShader;
-		private SerializedProperty maskProgressCutOffShader;
-		private ScratchCard scratchCard;
+		private ScratchCardManager cardManager;
 		private EraseProgress eraseProgress;
-		private Object scratchSurfaceSprite;
-		private int frameId;
+		private bool inputBlockShow;
+		private bool cardParametersBlockShow;
+
+		#endregion
+
+		private const string InputBlockPrefsKey = "ScratchCardManager.InputBlock";
+		private const string CardParametersBlockPrefsKey = "ScratchCardManager.CardParametersBlock";
 
 		void OnEnable()
 		{
-			camera = serializedObject.FindProperty("MainCamera");
-			renderType = serializedObject.FindProperty("RenderType");
+			//general
 			card = serializedObject.FindProperty("Card");
-			mode = serializedObject.FindProperty("Mode");
-			scratchSprite = serializedObject.FindProperty("ScratchSurfaceSprite");
-			hasAlpha = serializedObject.FindProperty("ScratchSurfaceSpriteHasAlpha");
-			eraseTexture = serializedObject.FindProperty("EraseTexture");
-			eraseTextureScale = serializedObject.FindProperty("EraseTextureScale");
-			inputEnabled = serializedObject.FindProperty("InputEnabled");
 			progress = serializedObject.FindProperty("Progress");
-			mesh = serializedObject.FindProperty("MeshCard");
-			sprite = serializedObject.FindProperty("SpriteCard");
-			image = serializedObject.FindProperty("ImageCard");
-			maskShader = serializedObject.FindProperty("MaskShader");
-			brushShader = serializedObject.FindProperty("BrushShader");
-			maskProgressShader = serializedObject.FindProperty("MaskProgressShader");
-			maskProgressCutOffShader = serializedObject.FindProperty("MaskProgressCutOffShader");
+			renderType = serializedObject.FindProperty("RenderType");
+			meshCard = serializedObject.FindProperty("meshRendererCard");
+			spriteCard = serializedObject.FindProperty("spriteRendererCard");
+			imageCard = serializedObject.FindProperty("canvasRendererCard");
+			hasAlpha = serializedObject.FindProperty("scratchSurfaceSpriteHasAlpha");
+
+			//scratch card parameters
+			mode = serializedObject.FindProperty("mode");
+			camera = serializedObject.FindProperty("mainCamera");
+			scratchSprite = serializedObject.FindProperty("scratchSurfaceSprite");
+			progressAccuracy = serializedObject.FindProperty("progressAccuracy");
+			brushTexture = serializedObject.FindProperty("brushTexture");
+			brushSize = serializedObject.FindProperty("brushSize");
+			brushOpacity = serializedObject.FindProperty("brushOpacity");
+			
+			//input
+			inputEnabled = serializedObject.FindProperty("inputEnabled");
+			usePressure = serializedObject.FindProperty("usePressure");
+			checkCanvasRaycasts = serializedObject.FindProperty("checkCanvasRaycasts");
+			canvasesForRaycastsBlocking = serializedObject.FindProperty("canvasesForRaycastsBlocking");
+
+			//shaders
+			maskShader = serializedObject.FindProperty("maskShader");
+			brushShader = serializedObject.FindProperty("brushShader");
+			maskProgressShader = serializedObject.FindProperty("maskProgressShader");
+
+			inputBlockShow = EditorPrefs.GetBool(InputBlockPrefsKey, true);
+			cardParametersBlockShow = EditorPrefs.GetBool(CardParametersBlockPrefsKey, true);
 		}
 
 		public override bool RequiresConstantRepaint()
 		{
-			return card.objectReferenceValue != null && scratchCard != null && scratchCard.RenderTexture != null &&
-			       scratchCard.IsScratched && Time.frameCount > frameId;
+			return cardManager != null && cardManager.Card != null && cardManager.Card.RenderTexture != null && cardManager.Card.IsScratched;
 		}
 
-		private bool focused;
 		public override void OnInspectorGUI()
 		{
-			frameId = Time.frameCount;
 			serializedObject.Update();
 
-			#region ScratchCardManagerParameters
+			cardManager = (ScratchCardManager)target;
+			
+			#region ScratchCardManager Parameters
 			
 			EditorGUI.BeginDisabledGroup(Application.isPlaying);
 			EditorGUI.BeginChangeCheck();
@@ -76,104 +101,110 @@ namespace ScratchCardAsset.Editor
 			}
 			
 			EditorGUILayout.PropertyField(progress, new GUIContent("Erase Progress"));
-			if (progress.objectReferenceValue == null)
-			{
-				EditorGUILayout.HelpBox("Erase Progress is null, please set reference to Erase Progress", MessageType.Warning);
-			}
-			
-			EditorGUILayout.PropertyField(camera, new GUIContent("Main Camera"));
 			EditorGUI.BeginChangeCheck();
 			EditorGUILayout.PropertyField(renderType, new GUIContent("Render Type"));
 			if (EditorGUI.EndChangeCheck())
 			{
-				var renderObjects = new []
+				Undo.RecordObject(cardManager, "Change Render Type");
+				if (cardManager.TrySelectCard((ScratchCardRenderType)renderType.enumValueIndex))
 				{
-					mesh.objectReferenceValue,
-					sprite.objectReferenceValue, 
-					image.objectReferenceValue
-				};
-				for (var i = 0; i < renderObjects.Length; i++)
-				{
-					if (renderObjects[i] != null)
-					{
-						((GameObject) renderObjects[i]).SetActive(i == renderType.enumValueIndex);
-					}
+					cardManager.InitSurfaceMaterial();
 				}
 			}
 			
-			#region CardType
+			#region Card Type
 
-			var cannotSetNativeSize = false;
-			if (renderType.enumValueIndex == 0)
+			var canSetNativeSize = true;
+			var cardManagerChanged = false;
+			var cardRenderType = (ScratchCardRenderType)renderType.enumValueIndex;
+			if (cardRenderType == ScratchCardRenderType.MeshRenderer)
 			{
-				EditorGUILayout.PropertyField(mesh, new GUIContent("Mesh Card"));
-				if (mesh.objectReferenceValue == null)
+				EditorGUI.BeginChangeCheck();
+				EditorGUILayout.PropertyField(meshCard, new GUIContent("Mesh Card"));
+				var changed = EditorGUI.EndChangeCheck();
+				cardManagerChanged |= changed;
+				if (changed && meshCard.objectReferenceValue != null)
+				{
+					serializedObject.ApplyModifiedProperties();
+					cardManager.InitSurfaceMaterial();
+				}
+				
+				if (meshCard.objectReferenceValue == null)
 				{
 					EditorGUILayout.HelpBox("Mesh Card is null, please set reference to Mesh Card", MessageType.Warning);
-					cannotSetNativeSize = true;
+					canSetNativeSize = false;
 				}
 			}
-			if (renderType.enumValueIndex == 1)
+			else if (cardRenderType == ScratchCardRenderType.SpriteRenderer)
 			{
-				EditorGUILayout.PropertyField(sprite, new GUIContent("Sprite Card"));
-				if (sprite.objectReferenceValue == null)
+				EditorGUI.BeginChangeCheck();
+				EditorGUILayout.PropertyField(spriteCard, new GUIContent("Sprite Card"));
+				var changed = EditorGUI.EndChangeCheck();
+				cardManagerChanged |= changed;
+				if (changed && spriteCard.objectReferenceValue != null)
+				{
+					serializedObject.ApplyModifiedProperties();
+					cardManager.InitSurfaceMaterial();
+				}
+
+				if (spriteCard.objectReferenceValue == null)
 				{
 					EditorGUILayout.HelpBox("Sprite Card is null, please set reference to Sprite Card", MessageType.Warning);
-					cannotSetNativeSize = true;
+					canSetNativeSize = false;
 				}
 			}
-			if (renderType.enumValueIndex == 2)
+			else if (cardRenderType == ScratchCardRenderType.CanvasRenderer)
 			{
-				EditorGUILayout.PropertyField(image, new GUIContent("Image Card"));
-				if (image.objectReferenceValue == null)
+				EditorGUI.BeginChangeCheck();
+				EditorGUILayout.PropertyField(imageCard, new GUIContent("Image Card"));
+				var changed = EditorGUI.EndChangeCheck();
+				cardManagerChanged |= changed;
+				if (changed && imageCard.objectReferenceValue != null)
+				{
+					serializedObject.ApplyModifiedProperties();
+					cardManager.InitSurfaceMaterial();
+				}
+
+				if (imageCard.objectReferenceValue == null)
 				{
 					EditorGUILayout.HelpBox("Image Card is null, please set reference to Image Card", MessageType.Warning);
-					cannotSetNativeSize = true;
+					canSetNativeSize = false;
 				}
 			}
-			var cardManagerChanged = EditorGUI.EndChangeCheck();
-			
+
+			EditorGUI.EndDisabledGroup();
+
 			#endregion
 
-			#region CardImage
+			#region Camera and Sprite
 
+			EditorGUILayout.PropertyField(camera, new GUIContent("Main Camera"));
+			
 			EditorGUI.BeginChangeCheck();
 			EditorGUILayout.PropertyField(scratchSprite, new GUIContent("Sprite"));
-			if (EditorGUI.EndChangeCheck())
+			var spriteChanged = EditorGUI.EndChangeCheck();
+			if (spriteChanged)
 			{
-				var cardRenderType = (ScratchCardManager.ScratchCardRenderType)renderType.enumValueIndex;
-				switch (cardRenderType)
-				{
-					case ScratchCardManager.ScratchCardRenderType.MeshRenderer:
-						var meshRendererComponent = ((GameObject) mesh.objectReferenceValue).GetComponent<MeshRenderer>();
-						if (meshRendererComponent != null && meshRendererComponent.sharedMaterial != null)
-						{
-							Undo.RecordObject(meshRendererComponent.transform, "Set Sprite");
-							meshRendererComponent.sharedMaterial.mainTexture = ((Sprite) scratchSprite.objectReferenceValue).texture;
-						}
-						break;
-					case ScratchCardManager.ScratchCardRenderType.SpriteRenderer:
-						var spriteRendererComponent = ((GameObject) sprite.objectReferenceValue).GetComponent<SpriteRenderer>();
-						if (spriteRendererComponent != null)
-						{
-							Undo.RecordObject(spriteRendererComponent.transform, "Set Sprite");
-							spriteRendererComponent.sprite = scratchSprite.objectReferenceValue as Sprite;
-						}
-						break;
-					case ScratchCardManager.ScratchCardRenderType.CanvasRenderer:
-						var imageComponent = ((GameObject) image.objectReferenceValue).GetComponent<Image>();
-						if (imageComponent != null)
-						{
-							Undo.RecordObject(imageComponent.rectTransform, "Set Sprite");
-							imageComponent.sprite = scratchSprite.objectReferenceValue as Sprite;
-						}
-						break;
-				}
+				cardManager.ScratchSurfaceSprite = (Sprite)scratchSprite.objectReferenceValue;
+			}
+			if (scratchSprite.objectReferenceValue == null)
+			{
+				EditorGUILayout.HelpBox("Sprite is null, please set reference to Sprite", MessageType.Warning);
 			}
 			
+			EditorGUI.BeginChangeCheck();
+			EditorGUILayout.PropertyField(progressAccuracy, new GUIContent("Progress Accuracy"));
+			if (EditorGUI.EndChangeCheck())
+			{
+				cardManagerChanged = true;
+				cardManager.ProgressAccuracy = (ProgressAccuracy)progressAccuracy.enumValueIndex;
+			}
+
 			#endregion
 
 			#region Shaders
+
+			EditorGUI.BeginDisabledGroup(Application.isPlaying);
 
 			if (maskShader.objectReferenceValue == null)
 			{
@@ -190,11 +221,6 @@ namespace ScratchCardAsset.Editor
 				EditorGUILayout.PropertyField(maskProgressShader, new GUIContent("Mask Progress Shader"));
 			}
 
-			if (maskProgressCutOffShader.objectReferenceValue == null)
-			{
-				EditorGUILayout.PropertyField(maskProgressCutOffShader, new GUIContent("Mask Progress Cut Off Shader"));
-			}
-			
 			#endregion
 			
 			EditorGUI.EndDisabledGroup();
@@ -203,77 +229,123 @@ namespace ScratchCardAsset.Editor
 
 			DrawHorizontalLine();
 
-			#region ScartchCardParams
+			#region Input
+			
+			EditorGUI.BeginChangeCheck();
+			inputBlockShow = EditorGUILayout.Foldout(inputBlockShow, "Input Parameters");
+			if (EditorGUI.EndChangeCheck())
+			{
+				EditorPrefs.SetBool(InputBlockPrefsKey, inputBlockShow);
+			}
+			var inputEnableChanged = false;
+			var usePressureChanged = false;
+			var checkCanvasRaycastsChanged = false;
+			var canvasesForRaycastsBlockingChanged = false;
+			if (inputBlockShow)
+			{
+				EditorGUI.BeginChangeCheck();
+				EditorGUILayout.PropertyField(inputEnabled, new GUIContent("Input Enabled"));
+				inputEnableChanged = EditorGUI.EndChangeCheck();
+				
+				EditorGUI.BeginChangeCheck();
+				EditorGUILayout.PropertyField(usePressure, new GUIContent("Use Pressure"));
+				usePressureChanged = EditorGUI.EndChangeCheck();
+
+				EditorGUI.BeginChangeCheck();
+				EditorGUILayout.PropertyField(checkCanvasRaycasts, new GUIContent("Check Canvas Raycasts"));
+				checkCanvasRaycastsChanged = EditorGUI.EndChangeCheck();
+				
+				EditorGUI.BeginChangeCheck();
+				EditorGUILayout.PropertyField(canvasesForRaycastsBlocking, new GUIContent("Canvases For Raycasts Blocking"));
+				canvasesForRaycastsBlockingChanged = EditorGUI.EndChangeCheck();
+			}
+			
+			#endregion
+			
+			DrawHorizontalLine();
+			
+			#region ScartchCard Parameters
 
 			var hasScratchCardReference = card.objectReferenceValue == null;
 			EditorGUI.BeginDisabledGroup(hasScratchCardReference);
-			EditorGUILayout.LabelField("Scratch Card Parameters:");
 			EditorGUI.BeginChangeCheck();
-			EditorGUILayout.PropertyField(eraseTexture, new GUIContent("Brush Texture"));
-			var brushTextureChanged = EditorGUI.EndChangeCheck();
-			var brushScaleChanged = false;
-			if (eraseTexture.objectReferenceValue != null)
+			cardParametersBlockShow = EditorGUILayout.Foldout(cardParametersBlockShow, "Scratch Card Parameters");
+			if (EditorGUI.EndChangeCheck())
 			{
-				if (scratchCard != null)
-				{
-					eraseTextureScale.vector2Value = scratchCard.BrushScale;
-				}
+				EditorPrefs.SetBool(CardParametersBlockPrefsKey, cardParametersBlockShow);
+			}
+			var brushTextureChanged = false;
+			var brushOpacityChanged = false;
+			var brushSizeChanged = false;
+			var scratchModeChanged = false;
+			if (cardParametersBlockShow)
+			{
 				EditorGUI.BeginChangeCheck();
-				EditorGUILayout.PropertyField(eraseTextureScale, new GUIContent("Brush Texture Scale"));
-				brushScaleChanged = EditorGUI.EndChangeCheck();
-			}
+				EditorGUILayout.PropertyField(brushTexture, new GUIContent("Brush Texture"));
+				brushTextureChanged = EditorGUI.EndChangeCheck();
 			
-			EditorGUI.BeginChangeCheck();
-			EditorGUILayout.PropertyField(inputEnabled, new GUIContent("Input Enabled"));
-			var inputEnableChanged = EditorGUI.EndChangeCheck();
+				EditorGUI.BeginChangeCheck();
+				EditorGUILayout.Slider(brushOpacity, 0f, 1f, new GUIContent("Brush Opacity"));
+				brushOpacityChanged = EditorGUI.EndChangeCheck();
 			
-			if (scratchCard != null)
-			{
-				mode.enumValueIndex = (int) scratchCard.Mode;
-			}
+				if (brushTexture.objectReferenceValue != null)
+				{
+					if (cardManager.Card != null)
+					{
+						brushSize.floatValue = cardManager.BrushSize;
+					}
+					EditorGUI.BeginChangeCheck();
+					EditorGUILayout.Slider(brushSize, 0.01f, 4f, new GUIContent("Brush Size"));
+					brushSizeChanged = EditorGUI.EndChangeCheck();
+				}
+			
+				if (cardManager.Card != null)
+				{
+					mode.enumValueIndex = (int) cardManager.Card.Mode;
+				}
 
-			EditorGUI.BeginChangeCheck();
-			EditorGUILayout.PropertyField(mode, new GUIContent("Scratch Mode"));
-			var scratchModeChanged = EditorGUI.EndChangeCheck();
-			EditorGUI.EndDisabledGroup();
+				EditorGUI.BeginChangeCheck();
+				EditorGUILayout.PropertyField(mode, new GUIContent("Scratch Mode"));
+				scratchModeChanged = EditorGUI.EndChangeCheck();
+			
+				EditorGUI.EndDisabledGroup();
+			}
 
 			#endregion
 
 			DrawHorizontalLine();
 
-			#region SetNativeSize
-			
-			EditorGUI.BeginDisabledGroup(cannotSetNativeSize);
+			#region Buttons
+
+			EditorGUI.BeginDisabledGroup(!canSetNativeSize);
 			if (GUILayout.Button("Set Native Size"))
 			{
-				var cardRenderType = (ScratchCardManager.ScratchCardRenderType)renderType.enumValueIndex;
-				switch (cardRenderType)
+				if (cardRenderType == ScratchCardRenderType.MeshRenderer)
 				{
-					case ScratchCardManager.ScratchCardRenderType.MeshRenderer:
-						var meshRendererComponent = (mesh.objectReferenceValue as GameObject).GetComponent<MeshRenderer>();
-						if (meshRendererComponent != null && meshRendererComponent.sharedMaterial != null && meshRendererComponent.sharedMaterial.mainTexture != null)
-						{
-							Undo.RecordObject(meshRendererComponent.transform, "Set Native Size");
-							var texture = meshRendererComponent.sharedMaterial.mainTexture;
-							meshRendererComponent.transform.localScale = new Vector3(texture.width / 100f, texture.height / 100f, 1f);
-						}
-						break;
-					case ScratchCardManager.ScratchCardRenderType.SpriteRenderer:
-						var spriteRendererComponent = (sprite.objectReferenceValue as GameObject).GetComponent<SpriteRenderer>();
-						if (spriteRendererComponent != null)
-						{
-							Undo.RecordObject(spriteRendererComponent.transform, "Set Native Size");
-							spriteRendererComponent.transform.localScale = Vector3.one;
-						}
-						break;
-					case ScratchCardManager.ScratchCardRenderType.CanvasRenderer:
-						var imageComponent = (image.objectReferenceValue as GameObject).GetComponent<Image>();
-						if (imageComponent != null)
-						{
-							Undo.RecordObject(imageComponent.rectTransform, "Set Native Size");
-							imageComponent.SetNativeSize();
-						}
-						break;
+					var meshRendererComponent = meshCard.objectReferenceValue as MeshRenderer;
+					if (meshRendererComponent != null)
+					{
+						Undo.RecordObject(meshRendererComponent.transform, "Set Native Size");
+						cardManager.SetNativeSize();
+					}
+				}
+				else if (cardRenderType == ScratchCardRenderType.SpriteRenderer)
+				{
+					var spriteRendererComponent = spriteCard.objectReferenceValue as SpriteRenderer;
+					if (spriteRendererComponent != null)
+					{
+						Undo.RecordObject(spriteRendererComponent.transform, "Set Native Size");
+						cardManager.SetNativeSize();
+					}
+				}
+				else if (cardRenderType == ScratchCardRenderType.CanvasRenderer)
+				{
+					var imageComponent = imageCard.objectReferenceValue as Image;
+					if (imageComponent != null)
+					{
+						Undo.RecordObject(imageComponent.rectTransform, "Set Native Size");
+						cardManager.SetNativeSize();
+					}
 				}
 			}
 			EditorGUI.EndDisabledGroup();
@@ -281,15 +353,15 @@ namespace ScratchCardAsset.Editor
 			#endregion
 
 			#region CheckForAlpha
-
-			if (scratchSurfaceSprite != scratchSprite.objectReferenceValue && scratchSprite.objectReferenceValue != null)
+			
+			if (scratchSprite.objectReferenceValue != null && spriteChanged)
 			{
 				var path = AssetDatabase.GetAssetPath(scratchSprite.objectReferenceValue);
 				var importer = (TextureImporter) AssetImporter.GetAtPath(path);
 				if (importer != null)
 				{
 					hasAlpha.boolValue = importer.DoesSourceTextureHaveAlpha();
-					scratchSurfaceSprite = scratchSprite.objectReferenceValue;
+					cardManager.ScratchSurfaceSpriteHasAlpha = hasAlpha.boolValue;
 				}
 			}
 			
@@ -299,40 +371,63 @@ namespace ScratchCardAsset.Editor
 
 			if (card.objectReferenceValue != null)
 			{
-				scratchCard = card.objectReferenceValue as ScratchCard;
-				if (scratchCard != null)
+				if (card.objectReferenceValue != null)
 				{
 					var scratchCardChanged = false;
-					if (brushTextureChanged && scratchCard.Eraser != null)
+					if (brushTextureChanged && cardManager.Card.BrushMaterial != null)
 					{
-						scratchCard.Eraser.mainTexture = eraseTexture.objectReferenceValue as Texture2D;
+						cardManager.Card.BrushMaterial.mainTexture = brushTexture.objectReferenceValue as Texture2D;
+						scratchCardChanged = true;
+					}
+
+					if (brushOpacityChanged)
+					{
+						Undo.RecordObject(cardManager, "Set Brush Opacity");
+						cardManager.BrushOpacity = brushOpacity.floatValue;
 						scratchCardChanged = true;
 					}
 					
-					if (brushScaleChanged)
+					if (brushSizeChanged)
 					{
-						Undo.RecordObject(scratchCard, "Set Brush Scale");
-						scratchCard.BrushScale = eraseTextureScale.vector2Value;
+						Undo.RecordObject(cardManager.Card, "Set Brush Size");
+						cardManager.BrushSize = brushSize.floatValue;
 						scratchCardChanged = true;
 					}
 
 					if (inputEnableChanged)
 					{
-						scratchCard.InputEnabled = inputEnabled.boolValue;
 						scratchCardChanged = true;
+						cardManager.InputEnabled = inputEnabled.boolValue;
+					}
+
+					if (usePressureChanged)
+					{
+						cardManager.UsePressure = usePressure.boolValue;
+					}
+
+					if (checkCanvasRaycastsChanged)
+					{
+						cardManager.CheckCanvasRaycasts = checkCanvasRaycasts.boolValue;
+					}
+
+					if (canvasesForRaycastsBlockingChanged)
+					{
+						serializedObject.ApplyModifiedProperties();
+						var data = cardManager.CanvasesForRaycastsBlocking;
+						cardManager.CanvasesForRaycastsBlocking = data;
 					}
 
 					if (scratchModeChanged)
 					{
-						scratchCard.Mode = (ScratchCard.ScratchMode) mode.enumValueIndex;
+						cardManager.Mode = (ScratchMode)mode.enumValueIndex;
 						scratchCardChanged = true;
 					}
 
-					if (scratchCard.RenderTexture != null)
+					if (cardManager.Card.RenderTexture != null)
 					{
 						DrawHorizontalLine();
 						var rect = GUILayoutUtility.GetRect(160, 120, GUILayout.ExpandWidth(true));
-						GUI.DrawTexture(rect, scratchCard.RenderTexture, ScaleMode.ScaleToFit);
+						GUI.DrawTexture(rect, cardManager.Card.RenderTexture, ScaleMode.ScaleToFit);
 						DrawHorizontalLine();
 
 						if (Application.isPlaying)
@@ -344,32 +439,17 @@ namespace ScratchCardAsset.Editor
 
 							if (eraseProgress != null)
 							{
-								EditorGUILayout.LabelField(string.Format("Erase progress: {0}", eraseProgress.GetProgress()));
+								EditorGUILayout.LabelField($"Erase progress: {eraseProgress.GetProgress()}");
 							}
 
 							if (GUILayout.Button("Clear"))
 							{
-								scratchCard.ClearInstantly();
-								if (progress.objectReferenceValue != null)
-								{
-									if (eraseProgress != null)
-									{
-										eraseProgress.ResetProgress();
-										eraseProgress.UpdateProgress();
-									}
-								}
+								cardManager.ClearScratchCard();
 							}
 
 							if (GUILayout.Button("Fill"))
 							{
-								scratchCard.FillInstantly();
-								if (progress.objectReferenceValue != null)
-								{
-									if (eraseProgress != null)
-									{
-										eraseProgress.UpdateProgress();
-									}
-								}
+								cardManager.FillScratchCard();
 							}
 						}
 					}
@@ -381,7 +461,7 @@ namespace ScratchCardAsset.Editor
 
 					if (scratchCardChanged)
 					{
-						MarkAsDirty(scratchCard);
+						MarkAsDirty(cardManager.Card);
 					}
 				}
 			}
@@ -390,14 +470,17 @@ namespace ScratchCardAsset.Editor
 			#endregion
 		}
 
-		private void MarkAsDirty(Object objectTarget)
+		private void MarkAsDirty(Object objectTarget, bool markScene = true)
 		{
-			if (!Application.isPlaying)
+			if (Application.isPlaying)
+				return;
+
+			EditorUtility.SetDirty(objectTarget);
+			if (markScene)
 			{
 				var component = objectTarget as Component;
 				if (component != null)
 				{
-					EditorUtility.SetDirty(component);
 					EditorSceneManager.MarkSceneDirty(component.gameObject.scene);
 				}
 			}

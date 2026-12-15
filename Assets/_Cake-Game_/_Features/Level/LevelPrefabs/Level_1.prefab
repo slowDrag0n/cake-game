@@ -7784,6 +7784,7 @@ GameObject:
   - component: {fileID: 4634268769122253301}
   - component: {fileID: 1009352111120322707}
   - component: {fileID: 3927111323573958255}
+  - component: {fileID: 3258623357609491968}
   m_Layer: 0
   m_Name: hand_0
   m_TagString: Untagged
@@ -8065,6 +8066,21 @@ MonoBehaviour:
         m_PersistentCalls:
           m_Calls: []
   currentTweenIndex: 0
+--- !u!114 &3258623357609491968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1947379869185882554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e30ad828a35ec4ea0867984fae00af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DisableRenderersForFrames
+  renderersToToggle:
+  - {fileID: 4112531913823910776}
+  disableForFrames: 5
 --- !u!1 &1959548616173349639
 GameObject:
   m_ObjectHideFlags: 0
@@ -11478,7 +11494,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 6.1994977}
+  m_AnchoredPosition: {x: 0, y: 27.88}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &9037550758353353330
@@ -11563,7 +11579,7 @@ MonoBehaviour:
     tweenType: 0
     duration: 0
     delay: 0
-    targetPosition: {x: 0, y: 18, z: 0}
+    targetPosition: {x: 0, y: 27.88, z: 0}
     targetRotation: {x: 0, y: 0, z: 0}
     targetScale: {x: 0, y: 0, z: 0}
     easeType: 1
@@ -11798,7 +11814,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 6.5}
+  m_AnchoredPosition: {x: 0, y: 18}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &3513039506164473208
@@ -22621,7 +22637,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 6.1994977}
+  m_AnchoredPosition: {x: 0, y: 18}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &3494319000556439819
@@ -24505,7 +24521,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Controller: {fileID: 4797065628182063380}
   AnimationStateName: Mixing
-  ProgressSpeed: 0.105
+  ProgressSpeed: 0.15
   OnStart:
     m_PersistentCalls:
       m_Calls:
@@ -26966,13 +26982,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spriteArray:
-  - {fileID: 21300000, guid: afdf0a8555aa9e845a8effb0dcb405da, type: 3}
   - {fileID: 21300000, guid: 8cd00d6afae997e49a31047c3cbfd80c, type: 3}
-  - {fileID: 21300000, guid: 30d451c3442124744a988fd23bc0fde7, type: 3}
   - {fileID: 21300000, guid: 8748d50ab6de3b5458b1949698d05b39, type: 3}
-  - {fileID: 21300000, guid: 8ea620084d4fb8e46b90dfd09b1c0d2d, type: 3}
   - {fileID: 21300000, guid: 8643e1b188076324cb6f774c6b96b088, type: 3}
-  - {fileID: 21300000, guid: 83e927e8f8b24074a9f3516562e9cf4f, type: 3}
   - {fileID: 21300000, guid: 79a4372bfd70fa0428d189c0b2dae099, type: 3}
   changeInterval: 0.008333335
   loop: 1
@@ -29445,6 +29457,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4682663440480311615}
   - component: {fileID: 6760634584500633045}
+  - component: {fileID: 1070328656268477177}
   m_Layer: 0
   m_Name: Machine
   m_TagString: Untagged
@@ -29569,6 +29582,25 @@ MonoBehaviour:
         m_PersistentCalls:
           m_Calls: []
   currentTweenIndex: 0
+--- !u!114 &1070328656268477177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7645718968347093830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e30ad828a35ec4ea0867984fae00af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DisableRenderersForFrames
+  renderersToToggle:
+  - {fileID: 3103464236946693067}
+  - {fileID: 3015281403753773928}
+  - {fileID: 8737940637004604421}
+  - {fileID: 7985283777808410441}
+  - {fileID: 4618596227621496764}
+  disableForFrames: 5
 --- !u!1 &7987969591702863210
 GameObject:
   m_ObjectHideFlags: 0

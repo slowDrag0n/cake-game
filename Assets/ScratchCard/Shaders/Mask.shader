@@ -1,15 +1,18 @@
-Shader "ScratchCard/Mask" {
-    Properties {
+Shader "ScratchCard/Mask"
+{
+    Properties
+    {
         _MainTex ("Main", 2D) = "white" {}
         _MaskTex ("Mask", 2D) = "black" {}
+        _Offset ("Offset", Vector) = (0, 0, 1, 1)
     }
 
-    SubShader {
-        Tags {"Queue"="Transparent" "IgnoreProjector"="True" "RenderType"="Transparent"}
-        ZWrite Off
-        ZTest Off
+    SubShader
+    {
+        Tags {"Queue"="Transparent" "IgnoreProjector"="True" "RenderType"="Transparent" "PreviewType"="Plane"}
         Blend SrcAlpha OneMinusSrcAlpha
-        Pass {
+        Pass
+        {
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
@@ -20,6 +23,7 @@ Shader "ScratchCard/Mask" {
             uniform sampler2D _MaskTex;
             uniform float4 _MainTex_ST;
             uniform float4 _MaskTex_ST;
+            uniform float4 _Offset;
 
             struct app2vert
             {
@@ -46,9 +50,9 @@ Shader "ScratchCard/Mask" {
 
             float4 frag(vert2frag input) : COLOR
             {
-                float4 main_color = tex2D(_MainTex, input.texcoord);
+                float4 main_color = tex2D(_MainTex, float2(_Offset.x + input.texcoord.x * _Offset.z, _Offset.y + input.texcoord.y * _Offset.w));
                 float4 mask_color = tex2D(_MaskTex, input.texcoord);
-                float4 value = float4(input.color.r * main_color.r, input.color.g * main_color.g, input.color.b * main_color.b, input.color.a * main_color.a * (1.0f - mask_color.a));
+                float4 value = float4(input.color.r * main_color.r, input.color.g * main_color.g, input.color.b * main_color.b, input.color.a * main_color.a * (1.0f - mask_color.r));
                 return value;
             }
             ENDCG

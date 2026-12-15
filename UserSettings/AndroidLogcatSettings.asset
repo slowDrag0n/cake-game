@@ -23,24 +23,6 @@
         {
             "deviceId": "emulator-5554",
             "name": "com.ppd.cake.making.games",
-            "processId": 3900,
-            "exited": true
-        },
-        {
-            "deviceId": "emulator-5554",
-            "name": "com.ldmnq.launcher3",
-            "processId": 2326,
-            "exited": true
-        },
-        {
-            "deviceId": "emulator-5554",
-            "name": "com.ldmnq.launcher3",
-            "processId": 2307,
-            "exited": true
-        },
-        {
-            "deviceId": "emulator-5554",
-            "name": "com.ppd.cake.making.games",
             "processId": 6375,
             "exited": true
         },
@@ -48,12 +30,24 @@
             "deviceId": "emulator-5554",
             "name": "com.ldmnq.launcher3",
             "processId": 2300,
-            "exited": false
+            "exited": true
         },
         {
             "deviceId": "emulator-5554",
             "name": "com.ppd.cake.making.games",
             "processId": 5599,
+            "exited": true
+        },
+        {
+            "deviceId": "emulator-5554",
+            "name": "com.ppd.cake.making.games",
+            "processId": 6385,
+            "exited": true
+        },
+        {
+            "deviceId": "emulator-5554",
+            "name": "com.ppd.cake.making.games",
+            "processId": 10542,
             "exited": false
         }
     ],
@@ -111,7 +105,7 @@
         "AutoCapture": true
     },
     "m_FilterOptions": {
-        "m_Filter": "banner",
+        "m_Filter": "appo",
         "m_UseRegularExpressions": false,
         "m_MatchCase": false
     },

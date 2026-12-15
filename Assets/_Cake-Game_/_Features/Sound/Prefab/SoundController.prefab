@@ -47,7 +47,7 @@ MonoBehaviour:
   Bgms:
   - Type: 0
     Clip: {fileID: 8300000, guid: 912af5bc1f68bed4d81db21a1b455688, type: 3}
-    Volume: 0.176
+    Volume: 0.697
   Sounds:
   - Type: 0
     Clip: {fileID: 8300000, guid: 0d4027f7f0bb55e4ebe43414d06bcb1e, type: 3}
@@ -90,7 +90,7 @@ MonoBehaviour:
     Volume: 0.9
   - Type: 13
     Clip: {fileID: 8300000, guid: 7b1572cd945511e40bbe9c3e43bf575e, type: 3}
-    Volume: 0.5
+    Volume: 0.697
   - Type: 14
     Clip: {fileID: 8300000, guid: 4461c00eb54951645ac9fc95b31700f3, type: 3}
     Volume: 0.5
@@ -99,7 +99,7 @@ MonoBehaviour:
     Volume: 0.5
   - Type: 16
     Clip: {fileID: 8300000, guid: 6fe23dc94f397ce458a51af629e7c178, type: 3}
-    Volume: 0.198
+    Volume: 0.22
   - Type: 17
     Clip: {fileID: 8300000, guid: 62c789120f264fe43a970729f4117761, type: 3}
     Volume: 0.8
