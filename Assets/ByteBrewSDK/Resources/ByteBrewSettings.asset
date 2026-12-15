@@ -15,9 +15,9 @@ MonoBehaviour:
   iosEnabled: 0
   iosGameID: 
   iosSDKKey: 
-  androidEnabled: 0
-  androidGameID: 
-  androidSDKKey: 
+  androidEnabled: 1
+  androidGameID: Kjywvvj1F
+  androidSDKKey: I4UMvsIiTwcqCYUZLz0SCSLdq92Z0kJGLyfjpHKkzBYMK32gPvzrS0np/9aQQFjk
   webEnabled: 0
   webGameID: 
   webSDKKey: 

@@ -12,23 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e6d158211f3d964b845208c77ebb6f7, type: 3}
   m_Name: AdsSettings
   m_EditorClassIdentifier: 
-  interstitialId: 
-  rewardedId: 
-  bannerId: 
-  mrecId: 
-  appOpenId: 
+  interstitialId: ca-app-pub-3012341545660651/4171520465
+  rewardedId: ca-app-pub-3012341545660651/5324820038
+  bannerId: ca-app-pub-3012341545660651/8110765472
+  mrecId: ca-app-pub-3012341545660651/9072493354
+  appOpenId: ca-app-pub-3012341545660651/8402088717
   maxSDKKey: J3IzH4aoTf97u49O87_KGzZ83CbBifPIzLi7vBSiaLbzPNLJIM1e4wXZ70UXxy0ySIMZ_Iqd6WveEtDflUmz2b
-  maxBanner: 
-  maxMrecId: 
-  maxInterstitial: 
-  maxRewarded: 
+  maxBanner: c710683276345659
+  maxMrecId: b61b1cfc4467e067
+  maxInterstitial: 1825057d2fca28d1
+  maxRewarded: f863fb6c16841802
   maxAppOpen: 
   maxTestGoogleAdvIds: []
   admobBannerSize: 1
-  admobBannerPos: 2
-  admobMrecPos: 1
-  applovinBannerPos: 0
-  applovinMrecPos: 7
+  admobBannerPos: 1
+  admobMrecPos: 0
+  applovinBannerPos: 7
+  applovinMrecPos: 1
   useCustomApplovinMrecPos: 0
   screenRectPointX: 0.5
   screenRectPointY: 0.65
@@ -61,5 +61,5 @@ MonoBehaviour:
   tagForUnderAgeOfConsent: 0
   debugGeography: 1
   adLoadingIcon: {fileID: 21300000, guid: 8061d4af808177e488e36335efd134ba, type: 3}
-  UseSolarEngine: 0
-  SolorEnginAppKey: 
+  UseSolarEngine: 1
+  SolorEnginAppKey: 19ceab859514cf2c
