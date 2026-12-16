@@ -1,0 +1,31 @@
+{
+  "project_info": {
+    "project_number": "986892761161",
+    "project_id": "cake-maker--ios",
+    "storage_bucket": "cake-maker--ios.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:986892761161:ios:f4ef084d44145743efa798",
+        "android_client_info": {
+          "package_name": "com.jb.cakemaker.game"
+        }
+      },
+      "api_key": [
+        {
+          "current_key": "AIzaSyBS_CPaYDK-_cYohzFCl8gAjohJNZAlY2A"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 0
+        },
+        "appinvite_service": {
+          "status": 1
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
