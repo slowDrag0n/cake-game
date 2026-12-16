@@ -23,12 +23,6 @@
         {
             "deviceId": "emulator-5554",
             "name": "com.bbc.cake.making.games",
-            "processId": 6561,
-            "exited": true
-        },
-        {
-            "deviceId": "emulator-5554",
-            "name": "com.bbc.cake.making.games",
             "processId": 3739,
             "exited": true
         },
@@ -36,7 +30,7 @@
             "deviceId": "emulator-5554",
             "name": "com.ldmnq.launcher3",
             "processId": 2270,
-            "exited": false
+            "exited": true
         },
         {
             "deviceId": "emulator-5554",
@@ -49,6 +43,18 @@
             "name": "com.ppd.cake.making.game",
             "processId": 4559,
             "exited": true
+        },
+        {
+            "deviceId": "emulator-5554",
+            "name": "com.ldmnq.launcher3",
+            "processId": 2341,
+            "exited": false
+        },
+        {
+            "deviceId": "emulator-5554",
+            "name": "com.mpd.spinner.merge.battle.game",
+            "processId": 4441,
+            "exited": false
         }
     ],
     "m_Tags": {
@@ -59,7 +65,7 @@
             },
             {
                 "m_Name": "No Filter",
-                "m_Selected": false
+                "m_Selected": true
             },
             {
                 "m_Name": "",
@@ -75,7 +81,7 @@
             },
             {
                 "m_Name": "Unity",
-                "m_Selected": true
+                "m_Selected": false
             },
             {
                 "m_Name": "CRASH",
