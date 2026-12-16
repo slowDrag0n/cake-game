@@ -19,14 +19,14 @@ public class LoadingController : MonoBehaviour
     private void Awake()
     {
         Application.targetFrameRate = 59;
+
+        // Cleared before LoadingPanel reads it, so every launch uses the regular loading screen with its MREC.
+        Profile.FirstTimeFlag = false;
     }
 
-    private IEnumerator Start()
+    private void Start()
     {
-        // Nothing may start before the welcome panel is closed.
-        while(WelcomePanel.IsOpen)
-            yield return null;
-
+        // Ads, consent (UMP) and analytics start right away, in parallel with the loading screen.
         StartCoroutine(InitializeAdsCo());
 
         // Manual loading when not requiring user consent for ads

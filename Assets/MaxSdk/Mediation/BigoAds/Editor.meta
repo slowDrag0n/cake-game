@@ -1,8 +1,15 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/MaxSdk/Mediation/BigoAds/Editor.meta
 guid: 1235281c630214a8999b2185ceba6388
 labels:
 - al_max
 - al_max_export_path-MaxSdk/Mediation/BigoAds/Editor
+========
+guid: 7cd783d9351ef4bcc85c11dcf71c4c3c
+labels:
+- al_max
+- al_max_export_path-MaxSdk/Mediation/BigoAds
+>>>>>>>> 745cd2073b6412ef1b268932677d2ef7c73eb367:Assets/MaxSdk/Mediation/BigoAds.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

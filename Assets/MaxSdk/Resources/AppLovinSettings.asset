@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebc0ba1b5ef6b4a6b9dd53d7eadfea16, type: 3}
   m_Name: AppLovinSettings
   m_EditorClassIdentifier: 
-  qualityServiceEnabled: 1
-  sdkKey: J3IzH4aoTf97u49O87_KGzZ83CbBifPIzLi7vBSiaLbzPNLJIM1e4wXZ70UXxy0ySIMZ_Iqd6WveEtDflUmz2b
+  qualityServiceEnabled: 0
+  sdkKey: 
+  setAttributionReportEndpoint: 0
   customGradleVersionUrl: 
   customGradleToolsVersion: 
-  adMobAndroidAppId: ca-app-pub-3012341545660651~4035468291
-  adMobIosAppId: 
+  adMobAndroidAppId: 
+  adMobIosAppId: ca-app-pub-3012341545660651~7300844243

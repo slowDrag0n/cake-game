@@ -4,7 +4,6 @@ using UnityEngine;
 public static partial class Profile
 {
     const string FIRST_TIME_FLAG = "FIRST_TIME_FLAG_KEY";
-    const string WELCOME_PENDING = "WELCOME_PENDING_KEY";
     const string BUY_ITEM_ID = "BUY_ITEM_ID";
     const string CASH_KEY = "CASH_KEY";
     const string LEVEL_KEY = "LEVEL_KEY";
@@ -26,18 +25,6 @@ public static partial class Profile
         set
         {
             PlayerPrefs.SetInt(FIRST_TIME_FLAG, value ? 1 : 0);
-        }
-    }
-
-    public static bool WelcomePending
-    {
-        get
-        {
-            return PlayerPrefs.GetInt(WELCOME_PENDING, 0) == 1;
-        }
-        set
-        {
-            PlayerPrefs.SetInt(WELCOME_PENDING, value ? 1 : 0);
         }
     }
 
