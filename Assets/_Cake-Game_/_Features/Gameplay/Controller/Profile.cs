@@ -4,6 +4,7 @@ using UnityEngine;
 public static partial class Profile
 {
     const string FIRST_TIME_FLAG = "FIRST_TIME_FLAG_KEY";
+    const string REVIEW_REQUESTED = "REVIEW_REQUESTED_KEY";
     const string BUY_ITEM_ID = "BUY_ITEM_ID";
     const string CASH_KEY = "CASH_KEY";
     const string LEVEL_KEY = "LEVEL_KEY";
@@ -25,6 +26,21 @@ public static partial class Profile
         set
         {
             PlayerPrefs.SetInt(FIRST_TIME_FLAG, value ? 1 : 0);
+        }
+    }
+
+    /// <summary>True once the store review dialog was requested. It is never requested again after that.</summary>
+    public static bool ReviewRequested
+    {
+        get
+        {
+            return PlayerPrefs.GetInt(REVIEW_REQUESTED, 0) == 1;
+        }
+        set
+        {
+            PlayerPrefs.SetInt(REVIEW_REQUESTED, value ? 1 : 0);
+            // Saved right away so a crash or force quit can not bring the dialog back.
+            PlayerPrefs.Save();
         }
     }
 

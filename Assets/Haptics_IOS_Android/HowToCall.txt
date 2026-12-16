@@ -1,0 +1,2 @@
+            if (HapticsManager.inst != null)
+                HapticsManager.inst.DoHaptics_Medium();

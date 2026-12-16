@@ -98,8 +98,22 @@ public class LevelController : MonoBehaviour
 
         EventsTracker.Instance?.TrackLevelProgressionStatus(ByteBrewProgressionTypes.Completed, Profile.Level + 1);
 
+        bool wonFirstLevel = Profile.Level == 0;
+
         Profile.Level += 1;
         LoadLevel(Profile.Level);
+
+        if(wonFirstLevel)
+            RequestReviewOnce();
+    }
+
+    void RequestReviewOnce()
+    {
+        if(Profile.ReviewRequested)
+            return;
+
+        Profile.ReviewRequested = true;
+        iOSReviewRequest.Request();
     }
 
     void OnLevelFail()
