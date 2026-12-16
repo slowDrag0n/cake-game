@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dependencies>
+    <androidPackages>
+        <androidPackage spec="com.applovin.mediation:moloco-adapter:4.15.0.0" />
+    </androidPackages>
+    <remoteSwiftPackage url="https://github.com/AppLovin/AppLovin-MAX-Swift-Package-Moloco.git" version="4130100.0.0" adapterVersion="4.13.1.0">
+        <swiftPackage name="AppLovinMediationMolocoAdapter" replacesPod="AppLovinMediationMolocoAdapter" target="All"/>
+    </remoteSwiftPackage>
+    <!-- Kept for backward compatibility with older MAX Unity Plugin versions. Does not represent an actual pod. -->
+    <iosPods>
+        <versionInfo>
+            <iosPod name="AppLovinMediationMolocoAdapter" version="4.13.1.0" />
+        </versionInfo>
+    </iosPods>
+</dependencies>

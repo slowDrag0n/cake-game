@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e826381917c8cd843882283d1f069711, type: 3}
   m_Name: ByteBrewSettings
   m_EditorClassIdentifier: 
-  iosEnabled: 0
-  iosGameID: 
-  iosSDKKey: 
+  iosEnabled: 1
+  iosGameID: 2NFOEJuJZ
+  iosSDKKey: 3ikNsdbphvbLR8i444qa3iSRtbAsPUUgAXafnLmDxgROOQBQj4KovSwRFKF6LdUN
   androidEnabled: 0
   androidGameID: 
   androidSDKKey: 

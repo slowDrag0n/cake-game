@@ -1,8 +1,5 @@
 fileFormatVersion: 2
-guid: 277e2383262e844708fc74a6104f4985
-labels:
-- al_max
-- al_max_export_path-MaxSdk/Mediation/Yandex/Editor
+guid: ccb90bd5970782a4582fbe3fefb3611e
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e6d158211f3d964b845208c77ebb6f7, type: 3}
   m_Name: AdsSettings
   m_EditorClassIdentifier: 
-  interstitialId: ca-app-pub-3012341545660651/4171520465
-  rewardedId: ca-app-pub-3012341545660651/5324820038
-  bannerId: ca-app-pub-3012341545660651/8110765472
-  mrecId: ca-app-pub-3012341545660651/9072493354
-  appOpenId: ca-app-pub-3012341545660651/8402088717
+  interstitialId: ca-app-pub-3012341545660651/7760385457
+  rewardedId: ca-app-pub-3012341545660651/4232203980
+  bannerId: ca-app-pub-3012341545660651/6808422551
+  mrecId: ca-app-pub-3012341545660651/2538005056
+  appOpenId: ca-app-pub-3012341545660651/8911841719
   maxSDKKey: J3IzH4aoTf97u49O87_KGzZ83CbBifPIzLi7vBSiaLbzPNLJIM1e4wXZ70UXxy0ySIMZ_Iqd6WveEtDflUmz2b
-  maxBanner: c710683276345659
-  maxMrecId: b61b1cfc4467e067
-  maxInterstitial: 1825057d2fca28d1
-  maxRewarded: f863fb6c16841802
+  maxBanner: 7650665917a91b2c
+  maxMrecId: 9dc71a4ecabd59f9
+  maxInterstitial: 8868d2b2d2e011b1
+  maxRewarded: a09eb617baa76d4e
   maxAppOpen: 
   maxTestGoogleAdvIds: []
   admobBannerSize: 1
@@ -62,4 +62,4 @@ MonoBehaviour:
   debugGeography: 1
   adLoadingIcon: {fileID: 21300000, guid: 8061d4af808177e488e36335efd134ba, type: 3}
   UseSolarEngine: 1
-  SolorEnginAppKey: 19ceab859514cf2c
+  SolorEnginAppKey: c1488bd441cd2916
